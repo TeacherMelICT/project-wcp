@@ -3,1109 +3,639 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>White Celebration Productions — Bespoke Event &amp; Gala Production | Project WCP</title>
+    <title>White Celebration Productions — Project WCP</title>
     <meta
       name="description"
-      content="White Celebration Productions crafts architectural floral scenography, lighting direction, and full-scale luxury weddings, galas, and intimate celebrations."
+      content="White Celebration Productions — Minimalist monochrome visual direction, photography, and event production."
     />
     <meta property="og:title" content="White Celebration Productions — Project WCP" />
     <meta
       property="og:description"
-      content="Full-service celebration direction, architectural floral design, lighting, and cinematic production."
+      content="Minimalist monochrome visual direction, photography, and event production."
     />
     <meta property="og:type" content="website" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23171513'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF8F5' font-family='Georgia,serif' font-size='24' letter-spacing='2'%3EWCP%3C/text%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/png" href="./logos/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
-  <body class="bg-alabaster text-ink antialiased selection:bg-champagne/20">
+  <body class="bg-pure-white text-pure-black antialiased">
     <!-- Accessible Skip Link for Keyboard & Smart TV Navigation -->
     <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-obsidian focus:text-alabaster focus:px-5 focus:py-3 focus:text-sm focus:tracking-wide"
+      href="#layer-hero"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-pure-black focus:text-pure-white focus:px-5 focus:py-3 focus:text-xs focus:font-semibold focus:tracking-[0.2em] focus:uppercase"
     >
-      Skip to main content
+      Skip to content
     </a>
 
-    <!-- Reading / Scroll Progress Hairline -->
+    <!-- Minimal Scroll Progress Hairline -->
     <div
       id="scroll-progress"
       aria-hidden="true"
-      class="fixed top-0 left-0 right-0 z-[70] h-[2px] bg-champagne"
+      class="fixed top-0 left-0 right-0 z-[75] h-[2px] bg-pure-black transition-colors duration-300"
     ></div>
 
-    <!-- Navigation Header -->
-    <header
-      id="site-header"
-      class="fixed top-0 inset-x-0 z-50 border-b border-transparent transition-all duration-300"
-    >
-      <div class="wcp-container flex items-center justify-between h-20 lg:h-24 3xl:h-28">
-        <!-- Brand Signature -->
+    <!-- Adaptive Minimalist Header (Switches cleanly between Light & Dark Layers) -->
+    <header id="site-header" class="theme-light fixed top-0 inset-x-0 z-[60]">
+      <div class="wcp-container flex items-center justify-between h-16 sm:h-20 3xl:h-24">
         <a
           id="brand-home-link"
-          href="#top"
-          class="group flex items-center gap-3.5 3xl:gap-4 focus-visible:outline-champagne"
+          href="#layer-hero"
+          class="flex items-center focus-visible:outline-current"
           aria-label="White Celebration Productions Home"
         >
-          <span
-            class="flex h-10 min-w-12 px-2.5 3xl:h-12 3xl:min-w-14 items-center justify-center border border-ink/20 bg-porcelain/90 font-display text-sm 3xl:text-base tracking-[0.16em] pl-[calc(0.625rem+0.16em)] text-ink transition-colors duration-300 group-hover:border-champagne group-hover:bg-obsidian group-hover:text-alabaster"
-          >
-            WCP
-          </span>
-          <span class="flex flex-col">
-            <span class="font-display text-lg sm:text-xl 3xl:text-2xl tracking-[-0.01em] text-ink leading-none">
-              White Celebration
-            </span>
-            <span class="mt-1 text-[0.62rem] sm:text-[0.68rem] 3xl:text-xs tracking-[0.26em] uppercase text-stone">
-              Productions
-            </span>
-          </span>
+          <img
+            src="./logos/wcp-landscape-black.png"
+            alt="White Celebration Productions"
+            class="logo-for-light h-10 sm:h-12 3xl:h-14 w-auto object-contain"
+          />
+          <img
+            src="./logos/wcp-landscape-white.png"
+            alt="White Celebration Productions"
+            class="logo-for-dark h-10 sm:h-12 3xl:h-14 w-auto object-contain"
+          />
         </a>
 
-        <!-- Desktop & TV Navigation -->
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-9 3xl:gap-12">
-          <a href="#philosophy" class="nav-link text-xs 3xl:text-sm tracking-[0.18em] uppercase text-stone hover:text-ink transition-colors">
-            Philosophy
+        <!-- Desktop & TV Minimal Nav -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 3xl:gap-11">
+          <a
+            href="#layer-studio"
+            class="text-[0.72rem] 3xl:text-sm font-semibold tracking-[0.2em] uppercase opacity-70 hover:opacity-100 transition-opacity"
+          >
+            Studio
           </a>
-          <a href="#services" class="nav-link text-xs 3xl:text-sm tracking-[0.18em] uppercase text-stone hover:text-ink transition-colors">
-            Disciplines
+          <a
+            href="#layer-work"
+            class="text-[0.72rem] 3xl:text-sm font-semibold tracking-[0.2em] uppercase opacity-70 hover:opacity-100 transition-opacity"
+          >
+            Work
           </a>
-          <a href="#productions" class="nav-link text-xs 3xl:text-sm tracking-[0.18em] uppercase text-stone hover:text-ink transition-colors">
-            Productions
-          </a>
-          <a href="#process" class="nav-link text-xs 3xl:text-sm tracking-[0.18em] uppercase text-stone hover:text-ink transition-colors">
+          <a
+            href="#layer-process"
+            class="text-[0.72rem] 3xl:text-sm font-semibold tracking-[0.2em] uppercase opacity-70 hover:opacity-100 transition-opacity"
+          >
             Process
           </a>
           <a
-            id="nav-cta-inquire"
-            href="#inquire"
-            class="btn-primary inline-flex items-center gap-2.5 bg-obsidian px-6 py-3 3xl:px-8 3xl:py-4 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-alabaster hover:bg-espresso"
+            id="nav-cta-contact"
+            href="#layer-contact"
+            class="border border-current px-5 py-2.5 3xl:px-7 3xl:py-3 text-[0.72rem] 3xl:text-sm font-bold tracking-[0.2em] uppercase transition-opacity hover:opacity-75"
           >
-            <span>Inquire</span>
-            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            Contact
           </a>
         </nav>
 
-        <!-- Mobile & Tablet Menu Button -->
+        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="lg:hidden inline-flex items-center justify-center h-11 w-11 border border-linen bg-porcelain/90 text-ink transition-colors hover:border-champagne"
+          class="md:hidden inline-flex h-10 w-10 items-center justify-center border border-current/25 transition-opacity hover:opacity-70"
           aria-controls="mobile-drawer"
           aria-expanded="false"
-          aria-label="Open navigation menu"
+          aria-label="Open menu"
         >
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h11" stroke-linecap="round" />
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M4 8h16M4 16h16" stroke-linecap="square" />
           </svg>
         </button>
       </div>
     </header>
 
-    <!-- Mobile & Tablet Slide-Over Drawer -->
+    <!-- Right-Edge Minimalist Layer Indicator Rail (Desktop & TV) -->
+    <aside
+      id="layer-rail"
+      aria-label="Page layers"
+      class="hidden xl:flex fixed right-6 3xl:right-10 top-1/2 -translate-y-1/2 z-[55] flex-col items-center gap-3 text-pure-black transition-colors duration-300"
+    >
+      <button type="button" data-target="layer-hero" aria-current="true" aria-label="Jump to layer 1: Intro" class="layer-rail-btn group flex items-center gap-2 p-1">
+        <span class="rail-pip block w-[2px] h-3.5 bg-current opacity-30 transition-all duration-300 group-hover:opacity-80"></span>
+      </button>
+      <button type="button" data-target="layer-studio" aria-current="false" aria-label="Jump to layer 2: Studio" class="layer-rail-btn group flex items-center gap-2 p-1">
+        <span class="rail-pip block w-[2px] h-3.5 bg-current opacity-30 transition-all duration-300 group-hover:opacity-80"></span>
+      </button>
+      <button type="button" data-target="layer-work" aria-current="false" aria-label="Jump to layer 3: Work" class="layer-rail-btn group flex items-center gap-2 p-1">
+        <span class="rail-pip block w-[2px] h-3.5 bg-current opacity-30 transition-all duration-300 group-hover:opacity-80"></span>
+      </button>
+      <button type="button" data-target="layer-process" aria-current="false" aria-label="Jump to layer 4: Process" class="layer-rail-btn group flex items-center gap-2 p-1">
+        <span class="rail-pip block w-[2px] h-3.5 bg-current opacity-30 transition-all duration-300 group-hover:opacity-80"></span>
+      </button>
+      <button type="button" data-target="layer-contact" aria-current="false" aria-label="Jump to layer 5: Contact" class="layer-rail-btn group flex items-center gap-2 p-1">
+        <span class="rail-pip block w-[2px] h-3.5 bg-current opacity-30 transition-all duration-300 group-hover:opacity-80"></span>
+      </button>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
     <div
       id="mobile-drawer"
-      class="drawer-backdrop modal-backdrop fixed inset-0 z-[60] bg-obsidian/45 backdrop-blur-xs lg:hidden"
+      class="drawer-backdrop modal-backdrop fixed inset-0 z-[70] bg-pure-black/55 backdrop-blur-xs md:hidden"
       aria-hidden="true"
     >
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Site navigation"
-        class="drawer-panel ml-auto flex h-full w-[min(86vw,360px)] flex-col justify-between bg-alabaster px-7 py-7 shadow-2xl"
+        aria-label="Mobile Navigation"
+        class="drawer-panel ml-auto flex h-full w-[min(84vw,320px)] flex-col justify-between bg-pure-white px-7 py-7 text-pure-black"
       >
         <div>
-          <div class="flex items-center justify-between border-b border-linen pb-6">
-            <div>
-              <p class="font-display text-xl text-ink leading-none">White Celebration</p>
-              <p class="mt-1 text-[0.65rem] tracking-[0.24em] uppercase text-stone">Project WCP</p>
-            </div>
+          <div class="flex items-center justify-between border-b border-hairline pb-5">
+            <img
+              src="./logos/wcp-mark-black.png"
+              alt="White Celebration Productions mark"
+              class="h-8 w-auto object-contain"
+            />
             <button
               id="mobile-menu-close"
               type="button"
-              class="inline-flex h-11 w-11 items-center justify-center border border-linen text-ink hover:border-champagne"
-              aria-label="Close navigation menu"
+              class="inline-flex h-10 w-10 items-center justify-center border border-hairline"
+              aria-label="Close menu"
             >
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
-              </svg>
+              ✕
             </button>
           </div>
-
-          <nav aria-label="Mobile Navigation" class="mt-8 flex flex-col gap-2">
-            <a href="#philosophy" class="drawer-link py-3.5 font-display text-3xl text-ink border-b border-linen/70 hover:text-champagne transition-colors">
-              Philosophy
-            </a>
-            <a href="#services" class="drawer-link py-3.5 font-display text-3xl text-ink border-b border-linen/70 hover:text-champagne transition-colors">
-              Disciplines
-            </a>
-            <a href="#productions" class="drawer-link py-3.5 font-display text-3xl text-ink border-b border-linen/70 hover:text-champagne transition-colors">
-              Productions
-            </a>
-            <a href="#process" class="drawer-link py-3.5 font-display text-3xl text-ink border-b border-linen/70 hover:text-champagne transition-colors">
-              Process
-            </a>
-            <a href="#reflections" class="drawer-link py-3.5 font-display text-3xl text-ink border-b border-linen/70 hover:text-champagne transition-colors">
-              Reflections
-            </a>
+          <nav aria-label="Mobile Links" class="mt-8 flex flex-col">
+            <a href="#layer-hero" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Intro</a>
+            <a href="#layer-studio" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Studio</a>
+            <a href="#layer-work" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Work</a>
+            <a href="#layer-process" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Process</a>
+            <a href="#layer-contact" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Contact</a>
           </nav>
         </div>
-
-        <div class="pt-6">
-          <a
-            href="#inquire"
-            class="drawer-link btn-primary flex w-full items-center justify-center gap-2 bg-obsidian px-6 py-4 text-xs tracking-[0.2em] uppercase text-alabaster"
-          >
-            Begin an Inquiry
-          </a>
-          <p class="mt-4 text-center text-xs text-muted">
-            Bespoke Event Production · Worldwide
-          </p>
-        </div>
+        <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
+          Project WCP · Monochrome
+        </p>
       </div>
     </div>
 
-    <main id="main-content">
-      <!-- HERO SECTION -->
+    <!-- ====================================================================== -->
+    <!-- LAYERED STACKING MAIN CONTAINER                                        -->
+    <!-- ====================================================================== -->
+    <main id="layers-root" class="relative">
+      <!-- LAYER 01 · HERO (Pure White) -->
       <section
-        id="top"
-        class="surface-paper relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 3xl:pt-44 3xl:pb-32"
+        id="layer-hero"
+        data-layer-index="0"
+        data-theme="light"
+        class="scroll-layer is-sticky-layer z-10 bg-pure-white text-pure-black pt-24 pb-10 sm:pt-28 sm:pb-12"
       >
-        <div class="wcp-container relative z-10">
-          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-12 3xl:gap-16">
-            <!-- Left Editorial Headline -->
-            <div class="lg:col-span-7 xl:col-span-7">
-              <p class="hero-stagger hero-stagger-1 text-fluid-caption text-champagne font-medium">
-                Project WCP · Event &amp; Celebration House
-              </p>
-              <h1 class="hero-stagger hero-stagger-2 mt-4 sm:mt-5 text-fluid-hero text-ink">
-                Celebrations composed in
-                <em class="italic font-normal text-stone">light, stillness,</em>
-                and timeless white.
-              </h1>
-            </div>
+        <div class="layer-veil bg-pure-black"></div>
 
-            <!-- Right Editorial Intro & CTAs -->
-            <div class="lg:col-span-5 xl:col-span-5 lg:pb-2">
-              <p class="hero-stagger hero-stagger-3 text-fluid-body text-stone max-w-xl">
-                White Celebration Productions directs architectural weddings, milestone galas, and
-                intimate destination gatherings—uniting floral scenography, bespoke lighting, and
-                quiet precision.
+        <div class="layer-content wcp-container relative z-10 my-auto">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12 3xl:gap-16">
+            <!-- Left Minimal Copy -->
+            <div class="lg:col-span-7">
+              <p class="hero-in hero-in-1 text-fluid-label text-graphite">
+                01 / White Celebration Productions
               </p>
-              <div class="hero-stagger hero-stagger-4 mt-7 sm:mt-8 flex flex-wrap items-center gap-4 3xl:gap-5">
-                <a
-                  id="hero-cta-inquire"
-                  href="#inquire"
-                  class="btn-primary inline-flex items-center gap-3 bg-obsidian px-7 py-4 3xl:px-9 3xl:py-5 text-xs 3xl:text-sm tracking-[0.2em] uppercase text-alabaster hover:bg-espresso"
-                >
-                  <span>Commission an Event</span>
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </a>
+              <h1 class="hero-in hero-in-2 mt-4 sm:mt-6 text-fluid-hero text-pure-black">
+                Pure contrast.<br />
+                Timeless production.
+              </h1>
+              <p class="hero-in hero-in-3 mt-5 sm:mt-7 text-fluid-body text-graphite max-w-xl">
+                A minimalist production house shaping visual stories, creative direction, and
+                celebrations in stripped-back black and white.
+              </p>
+              <div class="hero-in hero-in-4 mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
                 <a
                   id="hero-cta-work"
-                  href="#productions"
-                  class="inline-flex items-center gap-2.5 border border-ink/20 bg-porcelain/70 px-7 py-4 3xl:px-9 3xl:py-5 text-xs 3xl:text-sm tracking-[0.2em] uppercase text-ink transition-colors duration-300 hover:border-champagne hover:bg-porcelain"
+                  href="#layer-work"
+                  class="inline-flex items-center gap-3 bg-pure-black px-7 py-3.5 3xl:px-9 3xl:py-4 text-xs 3xl:text-sm font-bold tracking-[0.2em] uppercase text-pure-white transition-opacity hover:opacity-80"
                 >
-                  View Productions
+                  <span>Selected Work</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  id="hero-cta-contact"
+                  href="#layer-contact"
+                  class="inline-flex items-center gap-2 border border-pure-black px-7 py-3.5 3xl:px-9 3xl:py-4 text-xs 3xl:text-sm font-bold tracking-[0.2em] uppercase text-pure-black transition-colors hover:bg-pure-black hover:text-pure-white"
+                >
+                  Inquire
                 </a>
               </div>
             </div>
-          </div>
 
-          <!-- Full-Width Hero Editorial Plate -->
-          <figure class="hero-media-reveal mt-10 sm:mt-14 3xl:mt-16 overflow-hidden border border-linen bg-ivory shadow-[0_28px_70px_-34px_rgba(28,25,22,0.28)]">
-            <div class="relative aspect-[16/10] sm:aspect-[16/9] 2xl:aspect-[21/10] overflow-hidden">
-              <img
-                id="hero-parallax-image"
-                src="./images/hero-gala.jpg"
-                alt="Sunlit neoclassical conservatory styled by White Celebration Productions with long alabaster tables, sculptural white orchids, and ivory taper candles"
-                class="h-full w-full object-cover object-center will-change-transform"
-                fetchpriority="high"
-              />
-              <div
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-44 bg-gradient-to-t from-obsidian/85 via-obsidian/45 to-transparent"
-              ></div>
-              <figcaption class="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 px-5 py-4 sm:px-8 sm:py-6 3xl:px-10 3xl:py-8 text-alabaster">
-                <div>
-                  <span class="block text-[0.65rem] sm:text-xs tracking-[0.22em] uppercase text-champagne-light">
-                    Featured Production · 01
-                  </span>
-                  <span class="mt-1 block font-display text-lg sm:text-2xl 3xl:text-3xl tracking-[-0.01em]">
-                    The Glass Conservatory Reception
-                  </span>
-                </div>
-                <span class="hidden sm:inline-block text-xs 3xl:text-sm tracking-[0.16em] uppercase text-alabaster/85">
-                  Full Scenography &amp; Lighting Direction
-                </span>
-              </figcaption>
+            <!-- Right Official Brand Mark Centerpiece -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div class="hero-in hero-in-3 w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[380px] 3xl:max-w-[460px] p-6 sm:p-8">
+                <img
+                  src="./logos/wcp-stacked-black.png"
+                  alt="White Celebration Productions Official Logo"
+                  class="w-full h-auto object-contain select-none"
+                  fetchpriority="high"
+                />
+              </div>
             </div>
-          </figure>
+          </div>
+        </div>
+
+        <!-- Minimal Scroll Wheel Prompt -->
+        <div class="wcp-container relative z-10 mt-auto pt-6 flex items-center justify-between text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.22em] uppercase text-ash">
+          <a href="#layer-studio" class="inline-flex items-center gap-3 text-pure-black/70 hover:text-pure-black transition-colors">
+            <span class="relative block h-7 w-[1px] bg-hairline overflow-hidden" aria-hidden="true">
+              <span class="scroll-cue-line absolute inset-0 bg-pure-black"></span>
+            </span>
+            <span>Scroll to enter</span>
+          </a>
+          <span>01 / 05</span>
         </div>
       </section>
 
-      <!-- PHILOSOPHY / EDITORIAL STATEMENT -->
+      <!-- LAYER 02 · THE STUDIO (Pure Black Curtain) -->
       <section
-        id="philosophy"
-        class="surface-ivory relative border-y border-linen py-20 sm:py-24 lg:py-32 3xl:py-40"
+        id="layer-studio"
+        data-layer-index="1"
+        data-theme="dark"
+        class="scroll-layer is-sticky-layer layer-curtain-shadow z-20 bg-pure-black text-pure-white py-24 sm:py-28 3xl:py-36"
       >
-        <div class="wcp-container relative z-10">
-          <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            <div class="lg:col-span-4 reveal">
-              <p class="text-fluid-caption text-champagne font-medium">01 · Studio Ethos</p>
-              <h2 class="mt-4 text-fluid-h2 text-ink">
-                Every gathering deserves architectural calm.
+        <div class="layer-veil bg-pure-black"></div>
+
+        <div class="layer-content wcp-container relative z-10 my-auto">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+            <div class="lg:col-span-5 reveal">
+              <p class="text-fluid-label text-ash">02 / The Studio</p>
+              <h2 class="mt-4 text-fluid-h2 text-pure-white">
+                Less noise.<br />More presence.
               </h2>
             </div>
 
-            <div class="lg:col-span-8 reveal reveal-delay-1">
-              <p class="font-display text-2xl sm:text-3xl lg:text-[2.15rem] 3xl:text-[2.6rem] leading-[1.35] text-ink/95">
-                We treat celebration design the way an architect treats a sanctuary—shaping natural
-                light, acoustic warmth, floral silhouette, and unhurried hospitality so guests feel
-                transported the moment they cross the threshold.
+            <div class="lg:col-span-7 reveal reveal-d1">
+              <p class="text-lg sm:text-xl 3xl:text-2xl font-light leading-relaxed text-pure-white/85 max-w-2xl">
+                White Celebration Productions strips away excess to focus on light, framing,
+                timing, and emotion. Every project is built with quiet discipline so the moment
+                speaks for itself.
               </p>
 
-              <!-- 3 Editorial Pillars (Clean hairline layout, no decorative icon clutter) -->
-              <div class="mt-12 sm:mt-16 grid grid-cols-1 gap-8 border-t border-ink/12 pt-10 sm:grid-cols-3 sm:gap-10">
+              <div class="mt-10 sm:mt-14 grid grid-cols-1 gap-8 border-t border-pure-white/15 pt-8 sm:grid-cols-3">
                 <div>
-                  <p class="font-display text-3xl sm:text-4xl 3xl:text-5xl text-ink">120+</p>
-                  <p class="mt-2 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-champagne">
-                    Bespoke Productions
-                  </p>
-                  <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-stone">
-                    Weddings, cultural galas, and private milestone celebrations produced end to end.
+                  <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">01</p>
+                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Direction</h3>
+                  <p class="mt-2 text-xs sm:text-sm 3xl:text-base leading-relaxed text-pure-white/65">
+                    Concept architecture, visual tone, and seamless show pacing.
                   </p>
                 </div>
-
                 <div>
-                  <p class="font-display text-3xl sm:text-4xl 3xl:text-5xl text-ink">18</p>
-                  <p class="mt-2 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-champagne">
-                    Annual Commissions
-                  </p>
-                  <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-stone">
-                    Intentionally capped each calendar year so our senior directors oversee every cue.
+                  <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">02</p>
+                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Visuals</h3>
+                  <p class="mt-2 text-xs sm:text-sm 3xl:text-base leading-relaxed text-pure-white/65">
+                    Editorial photography, cinema, and crisp monochrome storytelling.
                   </p>
                 </div>
-
                 <div>
-                  <p class="font-display text-3xl sm:text-4xl 3xl:text-5xl text-ink">360°</p>
-                  <p class="mt-2 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-champagne">
-                    In-House Direction
-                  </p>
-                  <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-stone">
-                    Spatial blueprints, floral engineering, concert-grade audio, and cinema crews aligned.
+                  <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">03</p>
+                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Production</h3>
+                  <p class="mt-2 text-xs sm:text-sm 3xl:text-base leading-relaxed text-pure-white/65">
+                    Full-scale coordination, lighting atmosphere, and execution.
                   </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <div class="wcp-container relative z-10 mt-auto pt-8 flex items-center justify-between text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.22em] uppercase text-pure-white/40">
+          <span>White Celebration Productions</span>
+          <span>02 / 05</span>
+        </div>
       </section>
 
-      <!-- INTERACTIVE SERVICES / DISCIPLINES SHOWCASE -->
+      <!-- LAYER 03 · SELECTED FRAMES (Pure White Curtain) -->
       <section
-        id="services"
-        class="surface-paper relative py-20 sm:py-24 lg:py-32 3xl:py-40"
+        id="layer-work"
+        data-layer-index="2"
+        data-theme="light"
+        class="scroll-layer is-sticky-layer layer-curtain-shadow z-30 bg-pure-white text-pure-black py-24 sm:py-28 3xl:py-36"
       >
-        <div class="wcp-container relative z-10">
-          <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between reveal">
+        <div class="layer-veil bg-pure-black"></div>
+
+        <div class="layer-content wcp-container relative z-10 my-auto">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between reveal">
             <div>
-              <p class="text-fluid-caption text-champagne font-medium">02 · Core Disciplines</p>
-              <h2 class="mt-3 text-fluid-h2 text-ink">Crafted from blueprint to final encore.</h2>
+              <p class="text-fluid-label text-graphite">03 / Selected Frames</p>
+              <h2 class="mt-3 text-fluid-h2 text-pure-black">Work in Monochrome.</h2>
             </div>
-            <p class="text-fluid-body text-stone max-w-md">
-              Select a discipline to preview our production scope and deliverables.
+            <p class="text-xs sm:text-sm 3xl:text-base text-graphite max-w-sm">
+              Curated preview frames—structured to swap in your original photography anytime.
             </p>
           </div>
 
-          <div class="mt-12 sm:mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 3xl:gap-16 items-start">
-            <!-- Reactive Discipline Selector List -->
-            <div
-              role="tablist"
-              aria-label="Production Disciplines"
-              class="lg:col-span-5 flex flex-col border-t border-linen reveal"
-            >
-              <button
-                id="service-tab-direction"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-controls="service-preview-panel"
-                data-service="direction"
-                class="service-tab group flex w-full items-start justify-between gap-4 border-b border-linen py-6 3xl:py-8 text-left transition-colors duration-300"
-              >
-                <div>
-                  <span class="block text-xs tracking-[0.2em] uppercase text-champagne">01</span>
-                  <span class="mt-1.5 block font-display text-2xl sm:text-3xl 3xl:text-4xl text-ink transition-colors group-hover:text-champagne">
-                    Celebration Direction
-                  </span>
-                  <span class="mt-2 block text-sm 3xl:text-base text-stone">
-                    Full-scale logistics, showcalling, guest hospitality, and run-of-show choreography.
-                  </span>
-                </div>
-                <span class="mt-2 text-champagne transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-
-              <button
-                id="service-tab-florals"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="service-preview-panel"
-                data-service="florals"
-                class="service-tab group flex w-full items-start justify-between gap-4 border-b border-linen py-6 3xl:py-8 text-left transition-colors duration-300"
-              >
-                <div>
-                  <span class="block text-xs tracking-[0.2em] uppercase text-muted group-hover:text-champagne">02</span>
-                  <span class="mt-1.5 block font-display text-2xl sm:text-3xl 3xl:text-4xl text-stone transition-colors group-hover:text-ink">
-                    Architectural Florals &amp; Scenography
-                  </span>
-                  <span class="mt-2 block text-sm 3xl:text-base text-stone">
-                    Monochrome botanical installations, custom silk drapery, and tactile tablescapes.
-                  </span>
-                </div>
-                <span class="mt-2 text-muted transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-
-              <button
-                id="service-tab-stage"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="service-preview-panel"
-                data-service="stage"
-                class="service-tab group flex w-full items-start justify-between gap-4 border-b border-linen py-6 3xl:py-8 text-left transition-colors duration-300"
-              >
-                <div>
-                  <span class="block text-xs tracking-[0.2em] uppercase text-muted group-hover:text-champagne">03</span>
-                  <span class="mt-1.5 block font-display text-2xl sm:text-3xl 3xl:text-4xl text-stone transition-colors group-hover:text-ink">
-                    Lighting, Sound &amp; Stage Design
-                  </span>
-                  <span class="mt-2 block text-sm 3xl:text-base text-stone">
-                    Warm architectural uplighting, acoustic tuning, orchestral staging, and atmospheric cues.
-                  </span>
-                </div>
-                <span class="mt-2 text-muted transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-
-              <button
-                id="service-tab-cinema"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="service-preview-panel"
-                data-service="cinema"
-                class="service-tab group flex w-full items-start justify-between gap-4 border-b border-linen py-6 3xl:py-8 text-left transition-colors duration-300"
-              >
-                <div>
-                  <span class="block text-xs tracking-[0.2em] uppercase text-muted group-hover:text-champagne">04</span>
-                  <span class="mt-1.5 block font-display text-2xl sm:text-3xl 3xl:text-4xl text-stone transition-colors group-hover:text-ink">
-                    Editorial Cinema &amp; Still Direction
-                  </span>
-                  <span class="mt-2 block text-sm 3xl:text-base text-stone">
-                    Medium-format documentary photography and 4K feature films graded in warm natural light.
-                  </span>
-                </div>
-                <span class="mt-2 text-muted transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-            </div>
-
-            <!-- Reactive Discipline Preview Stage -->
-            <div
-              id="service-preview-panel"
-              role="tabpanel"
-              aria-live="polite"
-              class="lg:col-span-7 reveal reveal-delay-1"
-            >
-              <div class="overflow-hidden border border-linen bg-porcelain shadow-[0_22px_55px_-30px_rgba(28,25,22,0.2)]">
-                <div class="relative aspect-[16/10] overflow-hidden bg-ivory">
-                  <img
-                    id="service-preview-image"
-                    src="./images/studio-craft.jpg"
-                    alt="Architectural floorplans, silk swatches, and cinema lens on the White Celebration Productions studio desk"
-                    class="service-visual-fade h-full w-full object-cover"
-                  />
-                </div>
-                <div class="p-6 sm:p-9 3xl:p-12">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      id="service-preview-kicker"
-                      class="text-xs 3xl:text-sm tracking-[0.2em] uppercase text-champagne"
-                    >
-                      Discipline 01 · End-to-End Leadership
-                    </span>
-                    <span
-                      id="service-preview-leadtime"
-                      class="text-xs 3xl:text-sm text-muted"
-                    >
-                      Lead time: 4–12 months
-                    </span>
-                  </div>
-                  <h3 id="service-preview-title" class="mt-3 text-fluid-h3 text-ink">
-                    Celebration Direction
-                  </h3>
-                  <p id="service-preview-description" class="mt-3 text-fluid-body text-stone">
-                    From venue scouting and architectural layout drafting to live cue-to-cue showcalling,
-                    our directors orchestrate every vendor, timeline transition, and guest touchpoint with
-                    unhurried grace.
-                  </p>
-                  <ul
-                    id="service-preview-deliverables"
-                    class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 border-t border-linen pt-6 text-sm 3xl:text-base text-ink/90"
-                  >
-                    <li class="flex items-center gap-2.5"><span class="h-1 w-1 rounded-full bg-champagne"></span>Scaled spatial &amp; seating blueprints</li>
-                    <li class="flex items-center gap-2.5"><span class="h-1 w-1 rounded-full bg-champagne"></span>Dedicated senior showcaller on site</li>
-                    <li class="flex items-center gap-2.5"><span class="h-1 w-1 rounded-full bg-champagne"></span>Guest concierge &amp; hospitality flow</li>
-                    <li class="flex items-center gap-2.5"><span class="h-1 w-1 rounded-full bg-champagne"></span>Full rehearsal &amp; technical cue sheet</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SELECTED PRODUCTIONS (REACTIVE FILTER + LIGHTBOX) -->
-      <section
-        id="productions"
-        class="surface-ivory relative border-t border-linen py-20 sm:py-24 lg:py-32 3xl:py-40"
-      >
-        <div class="wcp-container relative z-10">
-          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between reveal">
-            <div>
-              <p class="text-fluid-caption text-champagne font-medium">03 · Selected Archive</p>
-              <h2 class="mt-3 text-fluid-h2 text-ink">Signature Productions</h2>
-            </div>
-
-            <!-- Interactive Category Filters -->
-            <div
-              role="group"
-              aria-label="Filter productions by category"
-              class="flex flex-wrap items-center gap-2.5"
-            >
-              <button
-                id="filter-all"
-                type="button"
-                data-filter="all"
-                aria-pressed="true"
-                class="filter-btn border border-obsidian bg-obsidian px-5 py-2.5 3xl:px-6 3xl:py-3 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-alabaster transition-colors duration-300"
-              >
-                All (6)
-              </button>
-              <button
-                id="filter-weddings"
-                type="button"
-                data-filter="weddings"
-                aria-pressed="false"
-                class="filter-btn border border-ink/20 bg-porcelain/70 px-5 py-2.5 3xl:px-6 3xl:py-3 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-stone transition-colors duration-300 hover:border-champagne hover:text-ink"
-              >
-                Weddings
-              </button>
-              <button
-                id="filter-galas"
-                type="button"
-                data-filter="galas"
-                aria-pressed="false"
-                class="filter-btn border border-ink/20 bg-porcelain/70 px-5 py-2.5 3xl:px-6 3xl:py-3 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-stone transition-colors duration-300 hover:border-champagne hover:text-ink"
-              >
-                Galas
-              </button>
-              <button
-                id="filter-intimate"
-                type="button"
-                data-filter="intimate"
-                aria-pressed="false"
-                class="filter-btn border border-ink/20 bg-porcelain/70 px-5 py-2.5 3xl:px-6 3xl:py-3 text-xs 3xl:text-sm tracking-[0.18em] uppercase text-stone transition-colors duration-300 hover:border-champagne hover:text-ink"
-              >
-                Intimate
-              </button>
-            </div>
-          </div>
-
-          <!-- Adaptive Multi-Screen Grid: 1 col mobile, 2 col tablet, 3 col PC & TV -->
-          <div
-            id="portfolio-grid"
-            class="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 3xl:gap-10"
-          >
-            <!-- Card 1 -->
-            <article
-              class="portfolio-card reveal group overflow-hidden border border-linen bg-porcelain shadow-[0_14px_38px_-26px_rgba(28,25,22,0.22)]"
-              data-category="weddings"
-              data-index="0"
-            >
+          <div class="mt-10 sm:mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 3xl:gap-10">
+            <!-- Frame 1 -->
+            <article class="mono-frame reveal group">
               <button
                 type="button"
-                class="portfolio-trigger block w-full text-left focus-visible:outline-offset-[-3px]"
+                class="lightbox-trigger block w-full text-left"
                 data-index="0"
-                aria-label="Inspect The Limestone Cloister Ceremony"
+                aria-label="Inspect Frame 01: Architecture & Light"
               >
-                <div class="relative aspect-[4/3] overflow-hidden bg-ivory">
-                  <img
-                    src="./images/ceremony-arch.jpg"
-                    alt="Sculptural white rose and delphinium floral ceremony archway inside a sunlit limestone courtyard"
-                    class="h-full w-full object-cover"
-                    decoding="async"
-                  />
-                </div>
-                <div class="p-6 3xl:p-8">
-                  <div class="flex items-center justify-between text-[0.68rem] 3xl:text-xs tracking-[0.2em] uppercase text-champagne">
-                    <span>Wedding</span>
-                    <span class="text-muted">220 Guests</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-2xl 3xl:text-3xl text-ink group-hover:text-champagne transition-colors">
-                    The Limestone Cloister
-                  </h3>
-                  <p class="mt-2 text-sm 3xl:text-base text-stone line-clamp-2">
-                    Sculptural all-white garden rose archway framing a sunlit heritage stone courtyard.
-                  </p>
-                </div>
-              </button>
-            </article>
-
-            <!-- Card 2 -->
-            <article
-              class="portfolio-card reveal reveal-delay-1 group overflow-hidden border border-linen bg-porcelain shadow-[0_14px_38px_-26px_rgba(28,25,22,0.22)]"
-              data-category="galas"
-              data-index="1"
-            >
-              <button
-                type="button"
-                class="portfolio-trigger block w-full text-left focus-visible:outline-offset-[-3px]"
-                data-index="1"
-                aria-label="Inspect The Ivory Cloud Gala"
-              >
-                <div class="relative aspect-[4/3] overflow-hidden bg-ivory">
-                  <img
-                    src="./images/stage-lighting.jpg"
-                    alt="Evening gala ballroom featuring suspended white floral chandeliers and warm golden stage lighting"
-                    class="h-full w-full object-cover"
-                    decoding="async"
-                  />
-                </div>
-                <div class="p-6 3xl:p-8">
-                  <div class="flex items-center justify-between text-[0.68rem] 3xl:text-xs tracking-[0.2em] uppercase text-champagne">
-                    <span>Gala</span>
-                    <span class="text-muted">450 Guests</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-2xl 3xl:text-3xl text-ink group-hover:text-champagne transition-colors">
-                    The Ivory Cloud Gala
-                  </h3>
-                  <p class="mt-2 text-sm 3xl:text-base text-stone line-clamp-2">
-                    Suspended botanical clouds, grand piano concert staging, and architectural beam lighting.
-                  </p>
-                </div>
-              </button>
-            </article>
-
-            <!-- Card 3 -->
-            <article
-              class="portfolio-card reveal reveal-delay-2 group overflow-hidden border border-linen bg-porcelain shadow-[0_14px_38px_-26px_rgba(28,25,22,0.22)]"
-              data-category="intimate"
-              data-index="2"
-            >
-              <button
-                type="button"
-                class="portfolio-trigger block w-full text-left focus-visible:outline-offset-[-3px]"
-                data-index="2"
-                aria-label="Inspect Candlelight Supper at Villa Aurelia"
-              >
-                <div class="relative aspect-[4/3] overflow-hidden bg-ivory">
-                  <img
-                    src="./images/tablescape.jpg"
-                    alt="Intimate candlelit dinner tablescape with textured ivory linen, matte porcelain, brass flatware, and white ranunculus"
-                    class="h-full w-full object-cover"
-                    decoding="async"
-                  />
-                </div>
-                <div class="p-6 3xl:p-8">
-                  <div class="flex items-center justify-between text-[0.68rem] 3xl:text-xs tracking-[0.2em] uppercase text-champagne">
-                    <span>Intimate</span>
-                    <span class="text-muted">48 Guests</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-2xl 3xl:text-3xl text-ink group-hover:text-champagne transition-colors">
-                    Candlelight Supper
-                  </h3>
-                  <p class="mt-2 text-sm 3xl:text-base text-stone line-clamp-2">
-                    Hand-thrown porcelain, beeswax tapers, and organic sweet-pea arrangements for a private anniversary.
-                  </p>
-                </div>
-              </button>
-            </article>
-
-            <!-- Card 4 -->
-            <article
-              class="portfolio-card reveal group overflow-hidden border border-linen bg-porcelain shadow-[0_14px_38px_-26px_rgba(28,25,22,0.22)]"
-              data-category="weddings"
-              data-index="3"
-            >
-              <button
-                type="button"
-                class="portfolio-trigger block w-full text-left focus-visible:outline-offset-[-3px]"
-                data-index="3"
-                aria-label="Inspect The Glass Conservatory Reception"
-              >
-                <div class="relative aspect-[4/3] overflow-hidden bg-ivory">
+                <div class="aspect-[4/3] overflow-hidden bg-off-white border border-hairline">
                   <img
                     src="./images/hero-gala.jpg"
-                    alt="Sunlit neoclassical glass conservatory banquet with phalaenopsis orchid pedestals and silk drapery"
+                    alt="Monochrome architectural conservatory scene bathed in natural light"
                     class="h-full w-full object-cover"
                     decoding="async"
                   />
                 </div>
-                <div class="p-6 3xl:p-8">
-                  <div class="flex items-center justify-between text-[0.68rem] 3xl:text-xs tracking-[0.2em] uppercase text-champagne">
-                    <span>Wedding</span>
-                    <span class="text-muted">180 Guests</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-2xl 3xl:text-3xl text-ink group-hover:text-champagne transition-colors">
-                    Glass Conservatory Banquet
+                <div class="mt-4 flex items-baseline justify-between gap-3">
+                  <h3 class="text-base sm:text-lg 3xl:text-xl font-bold tracking-tight text-pure-black">
+                    Architecture &amp; Light
                   </h3>
-                  <p class="mt-2 text-sm 3xl:text-base text-stone line-clamp-2">
-                    Soaring sheer drapery and golden-hour orchid colonnades inside a historic conservatory.
-                  </p>
+                  <span class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ash">01</span>
                 </div>
+                <p class="mt-1 text-xs sm:text-sm text-graphite">Spatial composition &amp; daylight study</p>
               </button>
             </article>
 
-            <!-- Card 5 -->
-            <article
-              class="portfolio-card reveal reveal-delay-1 group overflow-hidden border border-linen bg-porcelain shadow-[0_14px_38px_-26px_rgba(28,25,22,0.22)]"
-              data-category="intimate"
-              data-index="4"
-            >
+            <!-- Frame 2 -->
+            <article class="mono-frame reveal reveal-d1 group">
               <button
                 type="button"
-                class="portfolio-trigger block w-full text-left focus-visible:outline-offset-[-3px]"
-                data-index="4"
-                aria-label="Inspect Blue Hour Pavilion Soirée"
+                class="lightbox-trigger block w-full text-left"
+                data-index="1"
+                aria-label="Inspect Frame 02: Stage & Atmosphere"
               >
-                <div class="relative aspect-[4/3] overflow-hidden bg-ivory">
+                <div class="aspect-[4/3] overflow-hidden bg-off-white border border-hairline">
+                  <img
+                    src="./images/stage-lighting.jpg"
+                    alt="Monochrome gala ballroom stage and dramatic overhead lighting beams"
+                    class="h-full w-full object-cover"
+                    decoding="async"
+                  />
+                </div>
+                <div class="mt-4 flex items-baseline justify-between gap-3">
+                  <h3 class="text-base sm:text-lg 3xl:text-xl font-bold tracking-tight text-pure-black">
+                    Stage &amp; Atmosphere
+                  </h3>
+                  <span class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ash">02</span>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-graphite">Evening production &amp; lighting direction</p>
+              </button>
+            </article>
+
+            <!-- Frame 3 -->
+            <article class="mono-frame reveal reveal-d2 group">
+              <button
+                type="button"
+                class="lightbox-trigger block w-full text-left"
+                data-index="2"
+                aria-label="Inspect Frame 03: Quiet Horizon"
+              >
+                <div class="aspect-[4/3] overflow-hidden bg-off-white border border-hairline">
                   <img
                     src="./images/coastal-pavilion.jpg"
-                    alt="Minimalist white silk-draped coastal pavilion overlooking calm sea at twilight lit by hurricane candles"
+                    alt="Monochrome twilight pavilion overlooking calm water"
                     class="h-full w-full object-cover"
                     decoding="async"
                   />
                 </div>
-                <div class="p-6 3xl:p-8">
-                  <div class="flex items-center justify-between text-[0.68rem] 3xl:text-xs tracking-[0.2em] uppercase text-champagne">
-                    <span>Intimate</span>
-                    <span class="text-muted">75 Guests</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-2xl 3xl:text-3xl text-ink group-hover:text-champagne transition-colors">
-                    Blue Hour Coastal Pavilion
+                <div class="mt-4 flex items-baseline justify-between gap-3">
+                  <h3 class="text-base sm:text-lg 3xl:text-xl font-bold tracking-tight text-pure-black">
+                    Quiet Horizon
                   </h3>
-                  <p class="mt-2 text-sm 3xl:text-base text-stone line-clamp-2">
-                    Custom timber and white-silk terrace lounge illuminated by glass hurricane candles at dusk.
-                  </p>
+                  <span class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ash">03</span>
                 </div>
-              </button>
-            </article>
-
-            <!-- Card 6 -->
-            <article
-              class="portfolio-card reveal reveal-delay-2 group overflow-hidden border border-linen bg-porcelain shadow-[0_14px_38px_-26px_rgba(28,25,22,0.22)]"
-              data-category="galas"
-              data-index="5"
-            >
-              <button
-                type="button"
-                class="portfolio-trigger block w-full text-left focus-visible:outline-offset-[-3px]"
-                data-index="5"
-                aria-label="Inspect Studio Scenography & Blueprint Direction"
-              >
-                <div class="relative aspect-[4/3] overflow-hidden bg-ivory">
-                  <img
-                    src="./images/studio-craft.jpg"
-                    alt="Architectural event floorplans, ivory silk swatches, white garden rose, brass ruler, and cinema lens"
-                    class="h-full w-full object-cover"
-                    decoding="async"
-                  />
-                </div>
-                <div class="p-6 3xl:p-8">
-                  <div class="flex items-center justify-between text-[0.68rem] 3xl:text-xs tracking-[0.2em] uppercase text-champagne">
-                    <span>Gala</span>
-                    <span class="text-muted">Studio Craft</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-2xl 3xl:text-3xl text-ink group-hover:text-champagne transition-colors">
-                    Architectural Pre-Production
-                  </h3>
-                  <p class="mt-2 text-sm 3xl:text-base text-stone line-clamp-2">
-                    Tactile material studies, sightline drafting, and acoustic blueprints crafted prior to load-in.
-                  </p>
-                </div>
+                <p class="mt-1 text-xs sm:text-sm text-graphite">Intimate destination framing</p>
               </button>
             </article>
           </div>
         </div>
+
+        <div class="wcp-container relative z-10 mt-auto pt-8 flex items-center justify-between text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.22em] uppercase text-ash">
+          <span>Click any frame to expand</span>
+          <span>03 / 05</span>
+        </div>
       </section>
 
-      <!-- FOUR-STAGE PRODUCTION PROCESS -->
+      <!-- LAYER 04 · THE PROCESS (Off-White Light Gray Curtain) -->
       <section
-        id="process"
-        class="surface-paper relative border-t border-linen py-20 sm:py-24 lg:py-32 3xl:py-40"
+        id="layer-process"
+        data-layer-index="3"
+        data-theme="light"
+        class="scroll-layer is-sticky-layer layer-curtain-shadow z-40 bg-off-white text-pure-black py-24 sm:py-28 3xl:py-36"
       >
-        <div class="wcp-container relative z-10">
+        <div class="layer-veil bg-pure-black"></div>
+
+        <div class="layer-content wcp-container relative z-10 my-auto">
           <div class="max-w-2xl reveal">
-            <p class="text-fluid-caption text-champagne font-medium">04 · The Method</p>
-            <h2 class="mt-3 text-fluid-h2 text-ink">A calm, transparent production cadence.</h2>
+            <p class="text-fluid-label text-graphite">04 / Approach</p>
+            <h2 class="mt-3 text-fluid-h2 text-pure-black">Three quiet steps.</h2>
           </div>
 
-          <ol class="mt-12 sm:mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 3xl:gap-10">
-            <li class="reveal border-t border-ink/20 pt-7">
-              <span class="font-display text-4xl 3xl:text-5xl text-champagne">01</span>
-              <h3 class="mt-4 font-display text-2xl 3xl:text-3xl text-ink">Vision &amp; Story</h3>
-              <p class="mt-3 text-sm 3xl:text-base leading-relaxed text-stone">
-                Private discovery consultation to define emotional tone, guest journey, seasonal palette, and architectural venue fit.
+          <ol class="mt-12 sm:mt-16 grid grid-cols-1 gap-8 md:grid-cols-3 3xl:gap-12">
+            <li class="reveal border-t border-pure-black pt-6">
+              <span class="text-3xl sm:text-4xl 3xl:text-5xl font-extrabold tracking-tighter text-pure-black">01</span>
+              <h3 class="mt-4 text-fluid-h3 text-pure-black">Concept</h3>
+              <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-graphite">
+                Align on mood, spatial flow, and visual direction before a single light or frame is set.
               </p>
             </li>
-            <li class="reveal reveal-delay-1 border-t border-ink/20 pt-7">
-              <span class="font-display text-4xl 3xl:text-5xl text-champagne">02</span>
-              <h3 class="mt-4 font-display text-2xl 3xl:text-3xl text-ink">Scenography &amp; Specs</h3>
-              <p class="mt-3 text-sm 3xl:text-base leading-relaxed text-stone">
-                Scaled CAD floorplans, floral elevation drawings, lighting plots, linen swatches, and acoustic plans presented for approval.
+            <li class="reveal reveal-d1 border-t border-pure-black pt-6">
+              <span class="text-3xl sm:text-4xl 3xl:text-5xl font-extrabold tracking-tighter text-pure-black">02</span>
+              <h3 class="mt-4 text-fluid-h3 text-pure-black">Capture</h3>
+              <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-graphite">
+                Execute on-site direction and documentation with calm precision and minimal intrusion.
               </p>
             </li>
-            <li class="reveal reveal-delay-2 border-t border-ink/20 pt-7">
-              <span class="font-display text-4xl 3xl:text-5xl text-champagne">03</span>
-              <h3 class="mt-4 font-display text-2xl 3xl:text-3xl text-ink">Technical Rehearsal</h3>
-              <p class="mt-3 text-sm 3xl:text-base leading-relaxed text-stone">
-                Full vendor load-in supervision, candlelight and dimmer calibration, audio soundcheck, and cue-to-cue timing walkthrough.
-              </p>
-            </li>
-            <li class="reveal reveal-delay-3 border-t border-ink/20 pt-7">
-              <span class="font-display text-4xl 3xl:text-5xl text-champagne">04</span>
-              <h3 class="mt-4 font-display text-2xl 3xl:text-3xl text-ink">The Celebration</h3>
-              <p class="mt-3 text-sm 3xl:text-base leading-relaxed text-stone">
-                Discreet live showcalling and white-glove hospitality from the first guest arrival through the final toast and seamless strike.
+            <li class="reveal reveal-d2 border-t border-pure-black pt-6">
+              <span class="text-3xl sm:text-4xl 3xl:text-5xl font-extrabold tracking-tighter text-pure-black">03</span>
+              <h3 class="mt-4 text-fluid-h3 text-pure-black">Delivery</h3>
+              <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-graphite">
+                Curated, timeless finished work built to outlast passing trends.
               </p>
             </li>
           </ol>
         </div>
-      </section>
 
-      <!-- CLIENT REFLECTIONS (DEEP OBSIDIAN EDITORIAL BAND) -->
-      <section
-        id="reflections"
-        class="relative bg-obsidian text-alabaster py-20 sm:py-28 lg:py-36 3xl:py-44"
-      >
-        <div class="wcp-container">
-          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-4 reveal">
-              <p class="text-fluid-caption text-champagne-light">05 · Client Reflections</p>
-              <h2 class="mt-4 text-fluid-h2 text-alabaster">
-                Remembered for how it felt.
-              </h2>
-              <div class="mt-8 flex items-center gap-3">
-                <button
-                  id="testimonial-prev"
-                  type="button"
-                  class="inline-flex h-12 w-12 3xl:h-14 3xl:w-14 items-center justify-center border border-alabaster/20 text-alabaster transition-colors hover:border-champagne-light hover:text-champagne-light"
-                  aria-label="Previous client reflection"
-                >
-                  ←
-                </button>
-                <button
-                  id="testimonial-next"
-                  type="button"
-                  class="inline-flex h-12 w-12 3xl:h-14 3xl:w-14 items-center justify-center border border-alabaster/20 text-alabaster transition-colors hover:border-champagne-light hover:text-champagne-light"
-                  aria-label="Next client reflection"
-                >
-                  →
-                </button>
-                <span id="testimonial-counter" class="ml-3 text-xs 3xl:text-sm tracking-[0.22em] text-alabaster/65">
-                  01 / 03
-                </span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-8 reveal reveal-delay-1">
-              <div id="testimonial-stage" class="testimonial-stage border-l border-champagne-light/40 pl-6 sm:pl-10 3xl:pl-14" aria-live="polite">
-                <blockquote
-                  id="testimonial-quote"
-                  class="font-display text-2xl sm:text-3xl lg:text-4xl 3xl:text-5xl leading-[1.32] italic font-normal text-alabaster"
-                >
-                  “Walking into the conservatory took our breath away. Nothing felt overdone—every candle, orchid, and transition unfolded with effortless calm.”
-                </blockquote>
-                <footer class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm 3xl:text-base">
-                  <cite id="testimonial-author" class="not-italic font-medium tracking-wide text-champagne-light">
-                    Clara &amp; Mateo Villanueva
-                  </cite>
-                  <span aria-hidden="true" class="text-alabaster/30">·</span>
-                  <span id="testimonial-event" class="text-alabaster/70">
-                    Glass Conservatory Wedding Reception
-                  </span>
-                </footer>
-              </div>
-            </div>
-          </div>
+        <div class="wcp-container relative z-10 mt-auto pt-8 flex items-center justify-between text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.22em] uppercase text-ash">
+          <span>Simple. Intentional. Complete.</span>
+          <span>04 / 05</span>
         </div>
       </section>
 
-      <!-- INQUIRY & COMMISSION SECTION -->
+      <!-- LAYER 05 · CONTACT & FOOTER (Final Pure Black Curtain) -->
       <section
-        id="inquire"
-        class="surface-paper relative py-20 sm:py-24 lg:py-32 3xl:py-40"
+        id="layer-contact"
+        data-layer-index="4"
+        data-theme="dark"
+        class="scroll-layer layer-curtain-shadow z-50 bg-pure-black text-pure-white pt-24 pb-10 sm:pt-28 sm:pb-12 3xl:pt-36"
       >
-        <div class="wcp-container relative z-10">
-          <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            <div class="lg:col-span-5 reveal">
-              <p class="text-fluid-caption text-champagne font-medium">06 · Inquiries</p>
-              <h2 class="mt-3 text-fluid-h2 text-ink">Begin your celebration brief.</h2>
-              <p class="mt-5 text-fluid-body text-stone">
-                Share the date, setting, and spirit of your upcoming celebration. Our production
-                directors respond personally within two business days.
+        <div class="layer-content wcp-container relative z-10 my-auto">
+          <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+            <!-- Left Official White Logo & CTA -->
+            <div class="lg:col-span-6 reveal">
+              <p class="text-fluid-label text-ash">05 / Contact</p>
+              <h2 class="mt-4 text-fluid-h2 text-pure-white">
+                Let’s make something lasting.
+              </h2>
+              <p class="mt-5 text-fluid-body text-pure-white/65 max-w-md">
+                Have a date, concept, or collaboration in mind? Send a brief note and we’ll respond directly.
               </p>
 
-              <dl class="mt-10 space-y-5 border-t border-linen pt-8 text-sm 3xl:text-base">
-                <div>
-                  <dt class="text-xs tracking-[0.2em] uppercase text-muted">Project Index</dt>
-                  <dd class="mt-1 font-medium text-ink">Project WCP · White Celebration Productions</dd>
-                </div>
-                <div>
-                  <dt class="text-xs tracking-[0.2em] uppercase text-muted">Direct Studio Desk</dt>
-                  <dd class="mt-1 text-ink">hello@whitecelebration.productions</dd>
-                </div>
-                <div>
-                  <dt class="text-xs tracking-[0.2em] uppercase text-muted">Booking Calendar</dt>
-                  <dd class="mt-1 text-stone">Accepting commissions for 2027 &amp; 2028 seasons</dd>
-                </div>
-              </dl>
+              <div class="mt-10 pt-8 border-t border-pure-white/15 max-w-xs">
+                <img
+                  src="./logos/wcp-landscape-white.png"
+                  alt="White Celebration Productions"
+                  class="h-10 sm:h-11 3xl:h-13 w-auto object-contain"
+                />
+              </div>
             </div>
 
-            <div class="lg:col-span-7 reveal reveal-delay-1">
-              <div class="border border-linen bg-porcelain p-6 sm:p-10 3xl:p-12 shadow-[0_22px_55px_-34px_rgba(28,25,22,0.18)]">
-                <form id="inquiry-form" novalidate class="space-y-6">
-                  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                      <label for="client-name" class="block text-xs tracking-[0.18em] uppercase text-stone">
-                        Full Name *
-                      </label>
-                      <input
-                        id="client-name"
-                        name="name"
-                        type="text"
-                        required
-                        autocomplete="name"
-                        placeholder="Your name or couple names"
-                        class="mt-2.5 w-full border border-linen bg-alabaster/60 px-4 py-3.5 text-sm 3xl:text-base text-ink placeholder:text-muted/80 transition-colors focus:border-champagne focus:bg-porcelain focus:outline-none"
-                      />
-                    </div>
+            <!-- Right Minimalist 3-Field Form -->
+            <div class="lg:col-span-6 reveal reveal-d1">
+              <form id="contact-form" novalidate class="space-y-6">
+                <div>
+                  <label for="contact-name" class="block text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Your name"
+                    class="mt-2 w-full border-b border-pure-white/25 bg-transparent py-3 text-sm 3xl:text-base text-pure-white placeholder:text-pure-white/30 transition-colors focus:border-pure-white focus:outline-none"
+                  />
+                </div>
 
-                    <div>
-                      <label for="client-email" class="block text-xs tracking-[0.18em] uppercase text-stone">
-                        Email Address *
-                      </label>
-                      <input
-                        id="client-email"
-                        name="email"
-                        type="email"
-                        required
-                        autocomplete="email"
-                        placeholder="you@example.com"
-                        class="mt-2.5 w-full border border-linen bg-alabaster/60 px-4 py-3.5 text-sm 3xl:text-base text-ink placeholder:text-muted/80 transition-colors focus:border-champagne focus:bg-porcelain focus:outline-none"
-                      />
-                    </div>
-                  </div>
+                <div>
+                  <label for="contact-email" class="block text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    class="mt-2 w-full border-b border-pure-white/25 bg-transparent py-3 text-sm 3xl:text-base text-pure-white placeholder:text-pure-white/30 transition-colors focus:border-pure-white focus:outline-none"
+                  />
+                </div>
 
-                  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                      <label for="event-type" class="block text-xs tracking-[0.18em] uppercase text-stone">
-                        Celebration Type
-                      </label>
-                      <select
-                        id="event-type"
-                        name="eventType"
-                        class="mt-2.5 w-full border border-linen bg-alabaster/60 px-4 py-3.5 text-sm 3xl:text-base text-ink transition-colors focus:border-champagne focus:bg-porcelain focus:outline-none"
-                      >
-                        <option value="Wedding Production">Wedding Production</option>
-                        <option value="Gala & Awards Evening">Gala &amp; Awards Evening</option>
-                        <option value="Intimate Milestone Dinner">Intimate Milestone Dinner</option>
-                        <option value="Destination Weekend">Destination Weekend</option>
-                        <option value="Floral & Lighting Scenography">Floral &amp; Lighting Scenography</option>
-                      </select>
-                    </div>
+                <div>
+                  <label for="contact-message" class="block text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="3"
+                    required
+                    placeholder="Date, location, or brief project note..."
+                    class="mt-2 w-full resize-none border-b border-pure-white/25 bg-transparent py-3 text-sm 3xl:text-base text-pure-white placeholder:text-pure-white/30 transition-colors focus:border-pure-white focus:outline-none"
+                  ></textarea>
+                </div>
 
-                    <div>
-                      <label for="event-date" class="block text-xs tracking-[0.18em] uppercase text-stone">
-                        Target Date &amp; Guest Count
-                      </label>
-                      <input
-                        id="event-date"
-                        name="eventDate"
-                        type="text"
-                        placeholder="e.g., October 2027 · ~180 guests"
-                        class="mt-2.5 w-full border border-linen bg-alabaster/60 px-4 py-3.5 text-sm 3xl:text-base text-ink placeholder:text-muted/80 transition-colors focus:border-champagne focus:bg-porcelain focus:outline-none"
-                      />
-                    </div>
-                  </div>
+                <p id="form-error" role="alert" class="hidden text-xs text-pure-white/80 underline underline-offset-4"></p>
 
-                  <div>
-                    <label for="event-vision" class="block text-xs tracking-[0.18em] uppercase text-stone">
-                      Your Vision &amp; Venue Notes *
-                    </label>
-                    <textarea
-                      id="event-vision"
-                      name="vision"
-                      rows="4"
-                      required
-                      placeholder="Tell us about the atmosphere, venue, or production disciplines you have in mind..."
-                      class="mt-2.5 w-full resize-y border border-linen bg-alabaster/60 px-4 py-3.5 text-sm 3xl:text-base text-ink placeholder:text-muted/80 transition-colors focus:border-champagne focus:bg-porcelain focus:outline-none"
-                    ></textarea>
-                  </div>
+                <div class="pt-2">
+                  <button
+                    id="contact-submit"
+                    type="submit"
+                    class="inline-flex items-center gap-3 bg-pure-white px-8 py-4 text-xs 3xl:text-sm font-bold tracking-[0.2em] uppercase text-pure-black transition-opacity hover:opacity-85"
+                  >
+                    <span>Send Inquiry</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </form>
 
-                  <p id="form-error" role="alert" class="hidden text-sm text-red-700"></p>
-
-                  <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <button
-                      id="inquiry-submit"
-                      type="submit"
-                      class="btn-primary inline-flex items-center gap-3 bg-obsidian px-8 py-4 3xl:px-10 3xl:py-5 text-xs 3xl:text-sm tracking-[0.2em] uppercase text-alabaster hover:bg-espresso"
-                    >
-                      <span>Prepare Production Brief</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                    <span class="text-xs text-muted">Static preview · Ready to connect to Formspree or email</span>
-                  </div>
-                </form>
-
-                <!-- Reactive Confirmation State -->
-                <div id="inquiry-confirmation" class="hidden py-6" aria-live="polite">
-                  <p class="text-xs tracking-[0.2em] uppercase text-champagne">Brief Prepared</p>
-                  <h3 class="mt-3 font-display text-3xl text-ink">Thank you, <span id="confirm-name"></span>.</h3>
-                  <p class="mt-3 text-fluid-body text-stone">
-                    Your inquiry summary for <strong id="confirm-type" class="font-medium text-ink"></strong> is ready.
-                    Copy the formatted brief below or open it in your mail client.
-                  </p>
-                  <pre
-                    id="confirm-summary"
-                    class="mt-6 overflow-x-auto border border-linen bg-alabaster p-4 font-sans text-xs sm:text-sm leading-relaxed text-stone whitespace-pre-wrap"
-                  ></pre>
-                  <div class="mt-6 flex flex-wrap gap-3">
-                    <button
-                      id="copy-brief-btn"
-                      type="button"
-                      class="btn-primary bg-obsidian px-6 py-3.5 text-xs tracking-[0.18em] uppercase text-alabaster"
-                    >
-                      Copy Brief
-                    </button>
-                    <button
-                      id="reset-inquiry-btn"
-                      type="button"
-                      class="border border-ink/20 px-6 py-3.5 text-xs tracking-[0.18em] uppercase text-ink hover:border-champagne"
-                    >
-                      New Inquiry
-                    </button>
-                  </div>
+              <div id="contact-confirmation" class="hidden border border-pure-white/20 p-6 sm:p-8" aria-live="polite">
+                <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">Note Ready</p>
+                <h3 class="mt-2 text-2xl font-bold text-pure-white">Thank you, <span id="confirm-name"></span>.</h3>
+                <p class="mt-2 text-sm text-pure-white/70">
+                  Your message brief has been prepared for White Celebration Productions.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <button
+                    id="copy-brief-btn"
+                    type="button"
+                    class="bg-pure-white px-5 py-3 text-xs font-bold tracking-[0.18em] uppercase text-pure-black hover:opacity-85"
+                  >
+                    Copy Note
+                  </button>
+                  <button
+                    id="reset-contact-btn"
+                    type="button"
+                    class="border border-pure-white/30 px-5 py-3 text-xs font-bold tracking-[0.18em] uppercase text-pure-white hover:border-pure-white"
+                  >
+                    Send Another
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Minimal Footer Row -->
+        <footer class="wcp-container relative z-10 mt-auto pt-12 border-t border-pure-white/12 flex flex-wrap items-center justify-between gap-4 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.2em] uppercase text-pure-white/45">
+          <span>© <span id="current-year"></span> White Celebration Productions · Project WCP</span>
+          <a
+            id="back-to-top"
+            href="#layer-hero"
+            class="text-pure-white/75 hover:text-pure-white transition-colors"
+          >
+            Back to Top ↑
+          </a>
+        </footer>
       </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-linen bg-ivory py-12 sm:py-16">
-      <div class="wcp-container flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p class="font-display text-2xl text-ink">White Celebration Productions</p>
-          <p class="mt-1 text-xs tracking-[0.2em] uppercase text-muted">
-            Project WCP · GitHub Pages Edition · © <span id="current-year"></span>
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-6 text-xs tracking-[0.18em] uppercase text-stone">
-          <a href="#philosophy" class="hover:text-ink transition-colors">Philosophy</a>
-          <a href="#services" class="hover:text-ink transition-colors">Disciplines</a>
-          <a href="#productions" class="hover:text-ink transition-colors">Productions</a>
-          <a href="#inquire" class="hover:text-ink transition-colors">Inquire</a>
-          <a
-            id="back-to-top"
-            href="#top"
-            class="inline-flex items-center gap-1.5 border border-ink/20 bg-porcelain/80 px-4 py-2 text-ink hover:border-champagne transition-colors"
-          >
-            Top ↑
-          </a>
-        </div>
-      </div>
-    </footer>
-
-    <!-- PORTFOLIO LIGHTBOX MODAL (Keyboard, Touch & TV-Remote Friendly) -->
+    <!-- Minimalist Monochrome Lightbox Modal (PC, Touch & TV Remote Friendly) -->
     <div
       id="lightbox-modal"
-      class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center bg-obsidian/82 p-4 sm:p-8 backdrop-blur-sm"
+      class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center bg-pure-black/92 p-4 sm:p-8"
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
       aria-hidden="true"
     >
-      <div class="modal-panel relative w-full max-w-5xl 3xl:max-w-6xl overflow-hidden border border-alabaster/15 bg-obsidian text-alabaster shadow-2xl">
-        <div class="flex items-center justify-between border-b border-alabaster/10 px-5 py-4 sm:px-8">
-          <span id="lightbox-category" class="text-xs tracking-[0.22em] uppercase text-champagne-light">
-            Production Archive
+      <div class="modal-panel relative w-full max-w-4xl 3xl:max-w-5xl bg-pure-black text-pure-white border border-pure-white/15">
+        <div class="flex items-center justify-between border-b border-pure-white/12 px-5 py-3.5 sm:px-7">
+          <span id="lightbox-index" class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
+            01 / 03
           </span>
           <div class="flex items-center gap-2">
             <button
               id="lightbox-prev"
               type="button"
-              class="inline-flex h-10 w-10 items-center justify-center border border-alabaster/20 text-alabaster hover:border-champagne-light hover:text-champagne-light"
-              aria-label="Previous production"
+              class="inline-flex h-9 w-9 items-center justify-center border border-pure-white/20 hover:border-pure-white"
+              aria-label="Previous frame"
             >
               ←
             </button>
             <button
               id="lightbox-next"
               type="button"
-              class="inline-flex h-10 w-10 items-center justify-center border border-alabaster/20 text-alabaster hover:border-champagne-light hover:text-champagne-light"
-              aria-label="Next production"
+              class="inline-flex h-9 w-9 items-center justify-center border border-pure-white/20 hover:border-pure-white"
+              aria-label="Next frame"
             >
               →
             </button>
             <button
               id="lightbox-close"
               type="button"
-              class="ml-1 inline-flex h-10 w-10 items-center justify-center border border-alabaster/20 text-alabaster hover:border-champagne-light hover:text-champagne-light"
+              class="ml-1 inline-flex h-9 w-9 items-center justify-center border border-pure-white/20 hover:border-pure-white"
               aria-label="Close lightbox"
             >
               ✕
             </button>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-8 bg-espresso">
-            <img
-              id="lightbox-image"
-              src="./images/hero-gala.jpg"
-              alt=""
-              class="h-full max-h-[62vh] w-full object-cover"
-            />
-          </div>
-          <div class="lg:col-span-4 flex flex-col justify-between p-6 sm:p-8">
-            <div>
-              <p id="lightbox-meta" class="text-xs tracking-[0.18em] uppercase text-alabaster/60"></p>
-              <h3 id="lightbox-title" class="mt-2 font-display text-3xl text-alabaster"></h3>
-              <p id="lightbox-description" class="mt-4 text-sm sm:text-base leading-relaxed text-alabaster/80"></p>
-            </div>
-            <div class="mt-8 border-t border-alabaster/12 pt-5">
-              <p class="text-[0.68rem] tracking-[0.2em] uppercase text-champagne-light">Production Scope</p>
-              <p id="lightbox-scope" class="mt-2 text-sm text-alabaster/80"></p>
-            </div>
-          </div>
+        <div class="bg-charcoal">
+          <img
+            id="lightbox-image"
+            src="./images/hero-gala.jpg"
+            alt=""
+            class="w-full max-h-[68vh] object-cover grayscale contrast-110"
+          />
+        </div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 px-5 py-4 sm:px-7">
+          <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-pure-white"></h3>
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-pure-white/65"></p>
         </div>
       </div>
     </div>
