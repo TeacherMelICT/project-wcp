@@ -498,20 +498,9 @@
               </div>
             </div>
 
-            <!-- Right Simple Direct Email Form -->
+            <!-- Right Simple Direct Mailto Form -->
             <div class="lg:col-span-6 reveal reveal-d1">
-              <form
-                id="contact-form"
-                action="https://formsubmit.co/info.whitecelebration@gmail.com"
-                method="POST"
-                novalidate
-                class="space-y-6"
-              >
-                <input type="hidden" name="_subject" value="White Celebration Productions — New Inquiry" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-
+              <form id="contact-form" novalidate class="space-y-6">
                 <div>
                   <label for="contact-name" class="block text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
                     Name
@@ -562,7 +551,7 @@
                   <button
                     id="contact-submit"
                     type="submit"
-                    class="inline-flex items-center gap-3 bg-pure-white px-8 py-4 text-xs 3xl:text-sm font-bold tracking-[0.2em] uppercase text-pure-black transition-opacity hover:opacity-85 disabled:opacity-50"
+                    class="inline-flex items-center gap-3 bg-pure-white px-8 py-4 text-xs 3xl:text-sm font-bold tracking-[0.2em] uppercase text-pure-black transition-opacity hover:opacity-85"
                   >
                     <span id="contact-submit-label">Send Message</span>
                     <span aria-hidden="true">→</span>
@@ -571,25 +560,32 @@
               </form>
 
               <div id="contact-confirmation" class="hidden border border-pure-white/20 p-6 sm:p-8" aria-live="polite">
-                <p id="confirm-kicker" class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">Message Sent</p>
+                <p id="confirm-kicker" class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">Email Ready</p>
                 <h3 class="mt-2 text-2xl font-bold text-pure-white">Thank you, <span id="confirm-name"></span>.</h3>
                 <p id="confirm-copy" class="mt-2 text-sm text-pure-white/70">
-                  Your message has been sent directly to info.whitecelebration@gmail.com.
+                  Your email app has been opened with your message addressed to info.whitecelebration@gmail.com.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
                   <a
-                    id="mailto-fallback-btn"
+                    id="mailto-open-btn"
                     href="mailto:info.whitecelebration@gmail.com"
-                    class="hidden bg-pure-white px-5 py-3 text-xs font-bold tracking-[0.18em] uppercase text-pure-black hover:opacity-85"
+                    class="bg-pure-white px-5 py-3 text-xs font-bold tracking-[0.18em] uppercase text-pure-black hover:opacity-85"
                   >
-                    Open in Email App
+                    Open Email App
                   </a>
                   <button
-                    id="reset-contact-btn"
+                    id="copy-email-btn"
                     type="button"
                     class="border border-pure-white/30 px-5 py-3 text-xs font-bold tracking-[0.18em] uppercase text-pure-white hover:border-pure-white"
                   >
-                    Send Another
+                    Copy Message
+                  </button>
+                  <button
+                    id="reset-contact-btn"
+                    type="button"
+                    class="border border-pure-white/20 px-5 py-3 text-xs font-semibold tracking-[0.18em] uppercase text-pure-white/70 hover:border-pure-white hover:text-pure-white"
+                  >
+                    New Message
                   </button>
                 </div>
               </div>

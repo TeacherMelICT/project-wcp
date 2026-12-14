@@ -535,40 +535,29 @@ function initGalleryAndLightbox() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. Direct Email Contact Form (info.whitecelebration@gmail.com)             */
+/* 5. Direct Mailto Contact Form (info.whitecelebration@gmail.com)            */
 /* -------------------------------------------------------------------------- */
 function initContactForm() {
   const TARGET_EMAIL = 'info.whitecelebration@gmail.com';
-  const ENDPOINT = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
 
   const form = document.getElementById('contact-form');
-  const submitBtn = document.getElementById('contact-submit');
-  const submitLabel = document.getElementById('contact-submit-label');
   const errorEl = document.getElementById('form-error');
   const confirmEl = document.getElementById('contact-confirmation');
-  const confirmKicker = document.getElementById('confirm-kicker');
   const nameEl = document.getElementById('confirm-name');
-  const confirmCopy = document.getElementById('confirm-copy');
-  const mailtoBtn = document.getElementById('mailto-fallback-btn');
+  const openBtn = document.getElementById('mailto-open-btn');
+  const copyBtn = document.getElementById('copy-email-btn');
   const resetBtn = document.getElementById('reset-contact-btn');
 
   if (!form || !confirmEl) return;
 
-  const buildMailtoHref = (name, email, message) => {
-    const subject = encodeURIComponent(`White Celebration Productions Inquiry — ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    return `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
-  };
+  let formattedCopyText = '';
 
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const message = String(data.get('message') || '').trim();
-    const honey = String(data.get('_honey') || '').trim();
-
-    if (honey) return;
 
     if (!name || !email || !email.includes('@') || !message) {
       if (errorEl) {
@@ -579,60 +568,32 @@ function initContactForm() {
     }
 
     if (errorEl) errorEl.classList.add('hidden');
-    if (submitBtn) submitBtn.disabled = true;
-    if (submitLabel) submitLabel.textContent = 'Sending...';
 
-    const mailtoHref = buildMailtoHref(name, email, message);
-    if (mailtoBtn) mailtoBtn.setAttribute('href', mailtoHref);
+    const subjectText = `White Celebration Productions Inquiry — ${name}`;
+    const bodyText = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+
+    formattedCopyText = `To: ${TARGET_EMAIL}\nSubject: ${subjectText}\n\n${bodyText}`;
+
     if (nameEl) nameEl.textContent = name;
+    if (openBtn) openBtn.setAttribute('href', mailtoHref);
 
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+    form.classList.add('hidden');
+    confirmEl.classList.remove('hidden');
 
+    // Immediately launch the visitor's default email client
+    window.location.href = mailtoHref;
+  });
+
+  copyBtn?.addEventListener('click', async () => {
     try {
-      const response = await fetch(ENDPOINT, {
-        method: 'POST',
-        signal: controller.signal,
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _replyto: email,
-          _subject: `White Celebration Productions — Inquiry from ${name}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      });
-      window.clearTimeout(timeoutId);
-
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success === 'false' || result.success === false) {
-        throw new Error(result.message || 'Email relay unavailable');
-      }
-
-      if (confirmKicker) confirmKicker.textContent = 'Message Sent';
-      if (confirmCopy) {
-        confirmCopy.textContent = `Your message has been sent directly to ${TARGET_EMAIL}. We’ll get back to you soon.`;
-      }
-      if (mailtoBtn) mailtoBtn.classList.add('hidden');
-      form.classList.add('hidden');
-      confirmEl.classList.remove('hidden');
+      await navigator.clipboard.writeText(formattedCopyText);
+      copyBtn.textContent = 'Copied ✓';
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Copy Message';
+      }, 2200);
     } catch {
-      // Graceful fallback if offline or blocked: let visitor send immediately via their email app
-      if (confirmKicker) confirmKicker.textContent = 'Ready to Send';
-      if (confirmCopy) {
-        confirmCopy.textContent = `Could not reach the web relay right now. Click below to send directly to ${TARGET_EMAIL} using your email app.`;
-      }
-      if (mailtoBtn) mailtoBtn.classList.remove('hidden');
-      form.classList.add('hidden');
-      confirmEl.classList.remove('hidden');
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitLabel) submitLabel.textContent = 'Send Message';
+      copyBtn.textContent = TARGET_EMAIL;
     }
   });
 
