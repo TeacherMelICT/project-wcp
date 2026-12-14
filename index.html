@@ -85,7 +85,7 @@
             href="#layer-contact"
             class="border border-current px-5 py-2.5 3xl:px-7 3xl:py-3 text-[0.72rem] 3xl:text-sm font-bold tracking-[0.2em] uppercase transition-opacity hover:opacity-75"
           >
-            Contact
+            Contact Us
           </a>
         </nav>
 
@@ -123,7 +123,7 @@
       <button type="button" data-target="layer-process" aria-current="false" aria-label="Jump to layer 4: Process" class="layer-rail-btn group flex items-center gap-2 p-1">
         <span class="rail-pip block w-[2px] h-3.5 bg-current opacity-30 transition-all duration-300 group-hover:opacity-80"></span>
       </button>
-      <button type="button" data-target="layer-contact" aria-current="false" aria-label="Jump to layer 5: Contact" class="layer-rail-btn group flex items-center gap-2 p-1">
+      <button type="button" data-target="layer-contact" aria-current="false" aria-label="Jump to layer 5: Contact Us" class="layer-rail-btn group flex items-center gap-2 p-1">
         <span class="rail-pip block w-[2px] h-3.5 bg-current opacity-30 transition-all duration-300 group-hover:opacity-80"></span>
       </button>
     </aside>
@@ -161,7 +161,7 @@
             <a href="#layer-studio" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Studio</a>
             <a href="#layer-work" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Work</a>
             <a href="#layer-process" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Process</a>
-            <a href="#layer-contact" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Contact</a>
+            <a href="#layer-contact" class="drawer-link border-b border-hairline py-4 text-lg font-bold tracking-tight">Contact Us</a>
           </nav>
         </div>
         <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
@@ -459,7 +459,7 @@
         </div>
       </section>
 
-      <!-- LAYER 05 · CONTACT & FOOTER (Final Pure Black Curtain) -->
+      <!-- LAYER 05 · CONTACT US & FOOTER (Final Pure Black Curtain) -->
       <section
         id="layer-contact"
         data-layer-index="4"
@@ -468,15 +468,25 @@
       >
         <div class="layer-content wcp-container relative z-10 my-auto">
           <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-            <!-- Left Official White Logo & CTA -->
+            <!-- Left Official White Logo & Direct Contact -->
             <div class="lg:col-span-6 reveal">
-              <p class="text-fluid-label text-ash">05 / Contact</p>
+              <p class="text-fluid-label text-ash">05 / Contact Us</p>
               <h2 class="mt-4 text-fluid-h2 text-pure-white">
-                Let’s make something lasting.
+                Contact Us.
               </h2>
               <p class="mt-5 text-fluid-body text-pure-white/65 max-w-md">
-                Have an event, portrait session, or creative collaboration in mind? Send a quick
-                note and we’ll respond directly.
+                Have an event, portrait session, or creative collaboration in mind? Send us an email
+                directly using the form or reach our inbox below.
+              </p>
+
+              <p class="mt-6">
+                <a
+                  id="direct-email-link"
+                  href="mailto:info.whitecelebration@gmail.com"
+                  class="inline-block text-sm sm:text-base 3xl:text-lg font-semibold tracking-wide text-pure-white border-b border-pure-white/35 pb-1 hover:border-pure-white transition-colors"
+                >
+                  info.whitecelebration@gmail.com
+                </a>
               </p>
 
               <div class="mt-10 pt-8 border-t border-pure-white/15 max-w-xs">
@@ -488,9 +498,20 @@
               </div>
             </div>
 
-            <!-- Right Minimalist 3-Field Form -->
+            <!-- Right Simple Direct Email Form -->
             <div class="lg:col-span-6 reveal reveal-d1">
-              <form id="contact-form" novalidate class="space-y-6">
+              <form
+                id="contact-form"
+                action="https://formsubmit.co/info.whitecelebration@gmail.com"
+                method="POST"
+                novalidate
+                class="space-y-6"
+              >
+                <input type="hidden" name="_subject" value="White Celebration Productions — New Inquiry" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
                 <div>
                   <label for="contact-name" class="block text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
                     Name
@@ -530,7 +551,7 @@
                     name="message"
                     rows="3"
                     required
-                    placeholder="Event type, date, or brief creative note..."
+                    placeholder="Event type, date, or brief message..."
                     class="mt-2 w-full resize-none border-b border-pure-white/25 bg-transparent py-3 text-sm 3xl:text-base text-pure-white placeholder:text-pure-white/30 transition-colors focus:border-pure-white focus:outline-none"
                   ></textarea>
                 </div>
@@ -541,28 +562,28 @@
                   <button
                     id="contact-submit"
                     type="submit"
-                    class="inline-flex items-center gap-3 bg-pure-white px-8 py-4 text-xs 3xl:text-sm font-bold tracking-[0.2em] uppercase text-pure-black transition-opacity hover:opacity-85"
+                    class="inline-flex items-center gap-3 bg-pure-white px-8 py-4 text-xs 3xl:text-sm font-bold tracking-[0.2em] uppercase text-pure-black transition-opacity hover:opacity-85 disabled:opacity-50"
                   >
-                    <span>Send Inquiry</span>
+                    <span id="contact-submit-label">Send Message</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 </div>
               </form>
 
               <div id="contact-confirmation" class="hidden border border-pure-white/20 p-6 sm:p-8" aria-live="polite">
-                <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">Note Ready</p>
+                <p id="confirm-kicker" class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">Message Sent</p>
                 <h3 class="mt-2 text-2xl font-bold text-pure-white">Thank you, <span id="confirm-name"></span>.</h3>
-                <p class="mt-2 text-sm text-pure-white/70">
-                  Your message brief has been prepared for White Celebration Productions.
+                <p id="confirm-copy" class="mt-2 text-sm text-pure-white/70">
+                  Your message has been sent directly to info.whitecelebration@gmail.com.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
-                  <button
-                    id="copy-brief-btn"
-                    type="button"
-                    class="bg-pure-white px-5 py-3 text-xs font-bold tracking-[0.18em] uppercase text-pure-black hover:opacity-85"
+                  <a
+                    id="mailto-fallback-btn"
+                    href="mailto:info.whitecelebration@gmail.com"
+                    class="hidden bg-pure-white px-5 py-3 text-xs font-bold tracking-[0.18em] uppercase text-pure-black hover:opacity-85"
                   >
-                    Copy Note
-                  </button>
+                    Open in Email App
+                  </a>
                   <button
                     id="reset-contact-btn"
                     type="button"
