@@ -257,16 +257,23 @@
 .reveal-d2 { transition-delay: 180ms; }
 .reveal-d3 { transition-delay: 270ms; }
 
-/* Minimalist Monochrome Frame Hover */
-.mono-frame img {
-  filter: grayscale(100%) contrast(1.06);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+/* Crisp Full-Color Photography inside Pure Monochrome Frames */
+.gallery-frame {
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mono-frame:hover img,
-.mono-frame:focus-within img {
+.gallery-frame img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-frame:hover img,
+.gallery-frame:focus-within img {
   transform: scale(1.04);
-  filter: grayscale(100%) contrast(1.14);
+}
+
+.gallery-grid-swapping {
+  opacity: 0;
+  transform: translateY(8px);
 }
 
 /* Modal & Mobile Drawer Smooth Transitions */
@@ -322,7 +329,8 @@
 
   .layer-content,
   .layer-veil,
-  .mono-frame img,
+  .gallery-frame,
+  .gallery-frame img,
   .modal-backdrop,
   .modal-panel,
   .drawer-panel {

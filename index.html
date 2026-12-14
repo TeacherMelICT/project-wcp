@@ -6,12 +6,12 @@
     <title>White Celebration Productions — Project WCP</title>
     <meta
       name="description"
-      content="White Celebration Productions — Minimalist monochrome visual direction, photography, and event production."
+      content="White Celebration Productions — Minimalist monochrome creative house specializing in photography, events, cosplay, street, creative, and astrophotography."
     />
     <meta property="og:title" content="White Celebration Productions — Project WCP" />
     <meta
       property="og:description"
-      content="Minimalist monochrome visual direction, photography, and event production."
+      content="Minimalist visual direction, photography, and event coverage by White Celebration Productions."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="./logos/favicon.png" />
@@ -195,8 +195,8 @@
                 Timeless production.
               </h1>
               <p class="hero-in hero-in-3 mt-5 sm:mt-7 text-fluid-body text-graphite max-w-xl">
-                A minimalist production house shaping visual stories, creative direction, and
-                celebrations in stripped-back black and white.
+                Capturing human stories, celebrations, street light, and night skies with clean
+                composition and quiet discipline.
               </p>
               <div class="hero-in hero-in-4 mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
                 <a
@@ -263,31 +263,31 @@
 
             <div class="lg:col-span-7 reveal reveal-d1">
               <p class="text-lg sm:text-xl 3xl:text-2xl font-light leading-relaxed text-pure-white/85 max-w-2xl">
-                White Celebration Productions strips away excess to focus on light, framing,
-                timing, and emotion. Every project is built with quiet discipline so the moment
-                speaks for itself.
+                White Celebration Productions strips away visual clutter so every photograph
+                carries honest light, emotion, and framing—from milestone gatherings to quiet
+                midnight skies.
               </p>
 
               <div class="mt-10 sm:mt-14 grid grid-cols-1 gap-8 border-t border-pure-white/15 pt-8 sm:grid-cols-3">
                 <div>
                   <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">01</p>
-                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Direction</h3>
+                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Celebrations</h3>
                   <p class="mt-2 text-xs sm:text-sm 3xl:text-base leading-relaxed text-pure-white/65">
-                    Concept architecture, visual tone, and seamless show pacing.
+                    Birthdays, church gatherings, parades, and live community events.
                   </p>
                 </div>
                 <div>
                   <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">02</p>
-                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Visuals</h3>
+                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Portraits &amp; Street</h3>
                   <p class="mt-2 text-xs sm:text-sm 3xl:text-base leading-relaxed text-pure-white/65">
-                    Editorial photography, cinema, and crisp monochrome storytelling.
+                    Expressive cosplay portraits, creative framing, and candid street moments.
                   </p>
                 </div>
                 <div>
                   <p class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">03</p>
-                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Production</h3>
+                  <h3 class="mt-2.5 text-fluid-h3 text-pure-white">Night &amp; Astro</h3>
                   <p class="mt-2 text-xs sm:text-sm 3xl:text-base leading-relaxed text-pure-white/65">
-                    Full-scale coordination, lighting atmosphere, and execution.
+                    Long-exposure city light trails and deep-sky Milky Way astrophotography.
                   </p>
                 </div>
               </div>
@@ -301,109 +301,114 @@
         </div>
       </section>
 
-      <!-- LAYER 03 · SELECTED FRAMES (Pure White Curtain) -->
+      <!-- LAYER 03 · SELECTED WORK (Pure White Curtain + Categorized Real Shots) -->
       <section
         id="layer-work"
         data-layer-index="2"
         data-theme="light"
-        class="scroll-layer is-sticky-layer layer-curtain-shadow z-30 bg-pure-white text-pure-black py-24 sm:py-28 3xl:py-36"
+        class="scroll-layer is-sticky-layer layer-curtain-shadow z-30 bg-pure-white text-pure-black py-24 sm:py-28 3xl:py-32"
       >
         <div class="layer-veil bg-pure-black"></div>
 
         <div class="layer-content wcp-container relative z-10 my-auto">
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between reveal">
+          <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between reveal">
             <div>
-              <p class="text-fluid-label text-graphite">03 / Selected Frames</p>
-              <h2 class="mt-3 text-fluid-h2 text-pure-black">Work in Monochrome.</h2>
+              <p class="text-fluid-label text-graphite">03 / Selected Work</p>
+              <h2 class="mt-2.5 text-fluid-h2 text-pure-black">Best Shots.</h2>
             </div>
-            <p class="text-xs sm:text-sm 3xl:text-base text-graphite max-w-sm">
-              Curated preview frames—structured to swap in your original photography anytime.
-            </p>
+
+            <!-- Minimalist Category Filter Bar -->
+            <div
+              id="gallery-filters"
+              role="group"
+              aria-label="Filter photography by category"
+              class="flex flex-wrap items-center gap-1.5 sm:gap-2"
+            >
+              <button
+                id="filter-featured"
+                type="button"
+                data-category="featured"
+                aria-pressed="true"
+                class="filter-pill border border-pure-black bg-pure-black px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-bold tracking-[0.16em] uppercase text-pure-white transition-colors"
+              >
+                Featured
+              </button>
+              <button
+                id="filter-astrophotography"
+                type="button"
+                data-category="astrophotography"
+                aria-pressed="false"
+                class="filter-pill border border-hairline bg-pure-white px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.16em] uppercase text-graphite transition-colors hover:border-pure-black hover:text-pure-black"
+              >
+                Astro
+              </button>
+              <button
+                id="filter-creative"
+                type="button"
+                data-category="creative"
+                aria-pressed="false"
+                class="filter-pill border border-hairline bg-pure-white px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.16em] uppercase text-graphite transition-colors hover:border-pure-black hover:text-pure-black"
+              >
+                Creative
+              </button>
+              <button
+                id="filter-street"
+                type="button"
+                data-category="street"
+                aria-pressed="false"
+                class="filter-pill border border-hairline bg-pure-white px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.16em] uppercase text-graphite transition-colors hover:border-pure-black hover:text-pure-black"
+              >
+                Street
+              </button>
+              <button
+                id="filter-cosplay"
+                type="button"
+                data-category="cosplay"
+                aria-pressed="false"
+                class="filter-pill border border-hairline bg-pure-white px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.16em] uppercase text-graphite transition-colors hover:border-pure-black hover:text-pure-black"
+              >
+                Cosplay
+              </button>
+              <button
+                id="filter-events"
+                type="button"
+                data-category="events"
+                aria-pressed="false"
+                class="filter-pill border border-hairline bg-pure-white px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.16em] uppercase text-graphite transition-colors hover:border-pure-black hover:text-pure-black"
+              >
+                Events
+              </button>
+              <button
+                id="filter-church"
+                type="button"
+                data-category="church"
+                aria-pressed="false"
+                class="filter-pill border border-hairline bg-pure-white px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.16em] uppercase text-graphite transition-colors hover:border-pure-black hover:text-pure-black"
+              >
+                Church Events
+              </button>
+              <button
+                id="filter-birthday"
+                type="button"
+                data-category="birthday"
+                aria-pressed="false"
+                class="filter-pill border border-hairline bg-pure-white px-3.5 py-2 text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.16em] uppercase text-graphite transition-colors hover:border-pure-black hover:text-pure-black"
+              >
+                Birthday
+              </button>
+            </div>
           </div>
 
-          <div class="mt-10 sm:mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 3xl:gap-10">
-            <!-- Frame 1 -->
-            <article class="mono-frame reveal group">
-              <button
-                type="button"
-                class="lightbox-trigger block w-full text-left"
-                data-index="0"
-                aria-label="Inspect Frame 01: Architecture & Light"
-              >
-                <div class="aspect-[4/3] overflow-hidden bg-off-white border border-hairline">
-                  <img
-                    src="./images/hero-gala.jpg"
-                    alt="Monochrome architectural conservatory scene bathed in natural light"
-                    class="h-full w-full object-cover"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mt-4 flex items-baseline justify-between gap-3">
-                  <h3 class="text-base sm:text-lg 3xl:text-xl font-bold tracking-tight text-pure-black">
-                    Architecture &amp; Light
-                  </h3>
-                  <span class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ash">01</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-graphite">Spatial composition &amp; daylight study</p>
-              </button>
-            </article>
-
-            <!-- Frame 2 -->
-            <article class="mono-frame reveal reveal-d1 group">
-              <button
-                type="button"
-                class="lightbox-trigger block w-full text-left"
-                data-index="1"
-                aria-label="Inspect Frame 02: Stage & Atmosphere"
-              >
-                <div class="aspect-[4/3] overflow-hidden bg-off-white border border-hairline">
-                  <img
-                    src="./images/stage-lighting.jpg"
-                    alt="Monochrome gala ballroom stage and dramatic overhead lighting beams"
-                    class="h-full w-full object-cover"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mt-4 flex items-baseline justify-between gap-3">
-                  <h3 class="text-base sm:text-lg 3xl:text-xl font-bold tracking-tight text-pure-black">
-                    Stage &amp; Atmosphere
-                  </h3>
-                  <span class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ash">02</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-graphite">Evening production &amp; lighting direction</p>
-              </button>
-            </article>
-
-            <!-- Frame 3 -->
-            <article class="mono-frame reveal reveal-d2 group">
-              <button
-                type="button"
-                class="lightbox-trigger block w-full text-left"
-                data-index="2"
-                aria-label="Inspect Frame 03: Quiet Horizon"
-              >
-                <div class="aspect-[4/3] overflow-hidden bg-off-white border border-hairline">
-                  <img
-                    src="./images/coastal-pavilion.jpg"
-                    alt="Monochrome twilight pavilion overlooking calm water"
-                    class="h-full w-full object-cover"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mt-4 flex items-baseline justify-between gap-3">
-                  <h3 class="text-base sm:text-lg 3xl:text-xl font-bold tracking-tight text-pure-black">
-                    Quiet Horizon
-                  </h3>
-                  <span class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ash">03</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-graphite">Intimate destination framing</p>
-              </button>
-            </article>
-          </div>
+          <!-- Adaptive Zero-Orphan Gallery Grid (Rendered reactively from curated shots) -->
+          <div
+            id="gallery-grid"
+            class="mt-8 sm:mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 3xl:gap-6 transition-all duration-300"
+            aria-live="polite"
+          ></div>
         </div>
 
-        <div class="wcp-container relative z-10 mt-auto pt-8 flex items-center justify-between text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.22em] uppercase text-ash">
-          <span>Click any frame to expand</span>
+        <div class="wcp-container relative z-10 mt-auto pt-6 flex items-center justify-between text-[0.68rem] 3xl:text-xs font-semibold tracking-[0.22em] uppercase text-ash">
+          <span id="gallery-status">7 Categories · Click any photo to view full frame</span>
           <span>03 / 05</span>
         </div>
       </section>
@@ -428,21 +433,21 @@
               <span class="text-3xl sm:text-4xl 3xl:text-5xl font-extrabold tracking-tighter text-pure-black">01</span>
               <h3 class="mt-4 text-fluid-h3 text-pure-black">Concept</h3>
               <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-graphite">
-                Align on mood, spatial flow, and visual direction before a single light or frame is set.
+                Align on mood, lighting, and visual direction before a single frame is shot.
               </p>
             </li>
             <li class="reveal reveal-d1 border-t border-pure-black pt-6">
               <span class="text-3xl sm:text-4xl 3xl:text-5xl font-extrabold tracking-tighter text-pure-black">02</span>
               <h3 class="mt-4 text-fluid-h3 text-pure-black">Capture</h3>
               <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-graphite">
-                Execute on-site direction and documentation with calm precision and minimal intrusion.
+                Document candid moments and crafted scenes with calm precision and zero intrusion.
               </p>
             </li>
             <li class="reveal reveal-d2 border-t border-pure-black pt-6">
               <span class="text-3xl sm:text-4xl 3xl:text-5xl font-extrabold tracking-tighter text-pure-black">03</span>
               <h3 class="mt-4 text-fluid-h3 text-pure-black">Delivery</h3>
               <p class="mt-2.5 text-sm 3xl:text-base leading-relaxed text-graphite">
-                Curated, timeless finished work built to outlast passing trends.
+                Curated, color-accurate finished galleries built to outlast passing trends.
               </p>
             </li>
           </ol>
@@ -470,14 +475,15 @@
                 Let’s make something lasting.
               </h2>
               <p class="mt-5 text-fluid-body text-pure-white/65 max-w-md">
-                Have a date, concept, or collaboration in mind? Send a brief note and we’ll respond directly.
+                Have an event, portrait session, or creative collaboration in mind? Send a quick
+                note and we’ll respond directly.
               </p>
 
               <div class="mt-10 pt-8 border-t border-pure-white/15 max-w-xs">
                 <img
                   src="./logos/wcp-landscape-white.png"
                   alt="White Celebration Productions"
-                  class="h-10 sm:h-11 3xl:h-13 w-auto object-contain"
+                  class="h-11 sm:h-12 3xl:h-14 w-auto object-contain"
                 />
               </div>
             </div>
@@ -524,7 +530,7 @@
                     name="message"
                     rows="3"
                     required
-                    placeholder="Date, location, or brief project note..."
+                    placeholder="Event type, date, or brief creative note..."
                     class="mt-2 w-full resize-none border-b border-pure-white/25 bg-transparent py-3 text-sm 3xl:text-base text-pure-white placeholder:text-pure-white/30 transition-colors focus:border-pure-white focus:outline-none"
                   ></textarea>
                 </div>
@@ -584,26 +590,32 @@
       </section>
     </main>
 
-    <!-- Minimalist Monochrome Lightbox Modal (PC, Touch & TV Remote Friendly) -->
+    <!-- Full-Aspect Lightbox Modal (Preserves Portrait & Landscape Framing) -->
     <div
       id="lightbox-modal"
-      class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center bg-pure-black/92 p-4 sm:p-8"
+      class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center bg-pure-black/94 p-4 sm:p-8"
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
       aria-hidden="true"
     >
-      <div class="modal-panel relative w-full max-w-4xl 3xl:max-w-5xl bg-pure-black text-pure-white border border-pure-white/15">
+      <div class="modal-panel relative w-full max-w-5xl bg-pure-black text-pure-white border border-pure-white/15">
         <div class="flex items-center justify-between border-b border-pure-white/12 px-5 py-3.5 sm:px-7">
-          <span id="lightbox-index" class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
-            01 / 03
-          </span>
+          <div class="flex items-center gap-3">
+            <span id="lightbox-index" class="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-ash">
+              01 / 07
+            </span>
+            <span aria-hidden="true" class="text-pure-white/20">·</span>
+            <span id="lightbox-category" class="text-[0.68rem] font-bold tracking-[0.2em] uppercase text-pure-white">
+              Astrophotography
+            </span>
+          </div>
           <div class="flex items-center gap-2">
             <button
               id="lightbox-prev"
               type="button"
               class="inline-flex h-9 w-9 items-center justify-center border border-pure-white/20 hover:border-pure-white"
-              aria-label="Previous frame"
+              aria-label="Previous photo"
             >
               ←
             </button>
@@ -611,7 +623,7 @@
               id="lightbox-next"
               type="button"
               class="inline-flex h-9 w-9 items-center justify-center border border-pure-white/20 hover:border-pure-white"
-              aria-label="Next frame"
+              aria-label="Next photo"
             >
               →
             </button>
@@ -625,15 +637,15 @@
             </button>
           </div>
         </div>
-        <div class="bg-charcoal">
+        <div class="flex items-center justify-center bg-charcoal p-2 sm:p-4">
           <img
             id="lightbox-image"
-            src="./images/hero-gala.jpg"
+            src="./images/astro-milky-way.jpg"
             alt=""
-            class="w-full max-h-[68vh] object-cover grayscale contrast-110"
+            class="max-h-[70vh] w-auto max-w-full object-contain"
           />
         </div>
-        <div class="flex flex-wrap items-baseline justify-between gap-2 px-5 py-4 sm:px-7">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-t border-pure-white/10 px-5 py-4 sm:px-7">
           <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-pure-white"></h3>
           <p id="lightbox-caption" class="text-xs sm:text-sm text-pure-white/65"></p>
         </div>

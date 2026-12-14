@@ -1,26 +1,152 @@
-const FRAMES = [
+const GALLERY_ITEMS = [
   {
-    title: 'Architecture & Light',
-    caption: 'Spatial composition & daylight study',
-    image: './images/hero-gala.jpg',
-    alt: 'Monochrome architectural conservatory scene bathed in natural light',
+    id: 'astro-1',
+    title: 'Galactic Core',
+    category: 'astrophotography',
+    categoryLabel: 'Astrophotography',
+    caption: 'Wide-field Milky Way rising over night silhouettes',
+    image: './images/astro-milky-way.jpg',
+    focal: 'object-center',
+    featured: true,
+    wide: true,
   },
   {
-    title: 'Stage & Atmosphere',
-    caption: 'Evening production & lighting direction',
-    image: './images/stage-lighting.jpg',
-    alt: 'Monochrome gala ballroom stage and dramatic overhead lighting beams',
+    id: 'creative-1',
+    title: 'Horizon Within',
+    category: 'creative',
+    categoryLabel: 'Creative',
+    caption: 'Golden-hour sunset mirrored inside a handheld coastal frame',
+    image: './images/creative-sunset-frame.jpg',
+    focal: 'object-center',
+    featured: true,
   },
   {
-    title: 'Quiet Horizon',
-    caption: 'Intimate destination framing',
-    image: './images/coastal-pavilion.jpg',
-    alt: 'Monochrome twilight pavilion overlooking calm water',
+    id: 'street-1',
+    title: 'After Hours',
+    category: 'street',
+    categoryLabel: 'Street',
+    caption: 'Long-exposure amber light trails along the city overpass',
+    image: './images/street-light-trails.jpg',
+    focal: 'object-center',
+    featured: true,
+  },
+  {
+    id: 'cosplay-1',
+    title: 'In Character',
+    category: 'cosplay',
+    categoryLabel: 'Cosplay',
+    caption: 'Expressive cosplay portrait framed inside a sculpted ring prop',
+    image: './images/cosplay-ring-character.jpg',
+    focal: 'object-top',
+    featured: true,
+  },
+  {
+    id: 'events-1',
+    title: 'Crimson Procession',
+    category: 'events',
+    categoryLabel: 'Events',
+    caption: 'Fiesta parade portrait framed through natural foreground depth',
+    image: './images/events-crimson-parade.jpg',
+    focal: 'object-[50%_20%]',
+    featured: true,
+  },
+  {
+    id: 'church-1',
+    title: 'Spoken Word',
+    category: 'church',
+    categoryLabel: 'Church Events',
+    caption: 'Natural-light candid of a guest speaker during service',
+    image: './images/church-speaker.jpg',
+    focal: 'object-[50%_20%]',
+    featured: true,
+  },
+  {
+    id: 'birthday-1',
+    title: 'Seventy Years',
+    category: 'birthday',
+    categoryLabel: 'Birthday',
+    caption: 'Atmospheric detail from Remy’s 70th milestone celebration',
+    image: './images/birthday-remy-70.jpg',
+    focal: 'object-center',
+    featured: true,
+  },
+  // Secondary curated picks (revealed when selecting each category)
+  {
+    id: 'astro-2',
+    title: 'Deep Sky Band',
+    category: 'astrophotography',
+    categoryLabel: 'Astrophotography',
+    caption: 'Vertical Milky Way stretch captured under clear night skies',
+    image: './images/astro-starlight.jpg',
+    focal: 'object-center',
+    featured: false,
+  },
+  {
+    id: 'creative-2',
+    title: 'Steel Aperture',
+    category: 'creative',
+    categoryLabel: 'Creative',
+    caption: 'Frame-within-a-frame silhouette through industrial ironwork',
+    image: './images/creative-industrial-frame.jpg',
+    focal: 'object-center',
+    featured: false,
+  },
+  {
+    id: 'street-2',
+    title: 'Shaft of Light',
+    category: 'street',
+    categoryLabel: 'Street',
+    caption: 'Solitary stride across dramatic sunlit architectural shadows',
+    image: './images/street-atrium-light.jpg',
+    focal: 'object-center',
+    featured: false,
+  },
+  {
+    id: 'cosplay-2',
+    title: 'Tactical Contrast',
+    category: 'cosplay',
+    categoryLabel: 'Cosplay',
+    caption: 'Dark monochrome-toned skull mask portrait with crisp bokeh',
+    image: './images/cosplay-tactical-ghost.jpg',
+    focal: 'object-[50%_18%]',
+    featured: false,
+  },
+  {
+    id: 'events-2',
+    title: 'Mid-Drive',
+    category: 'events',
+    categoryLabel: 'Events',
+    caption: 'Fast-paced community basketball league action on court',
+    image: './images/events-court-drive.jpg',
+    focal: 'object-[50%_22%]',
+    featured: false,
+  },
+  {
+    id: 'church-2',
+    title: 'Sunday Fellowship',
+    category: 'church',
+    categoryLabel: 'Church Events',
+    caption: 'Warm community gathering portrait inside the sanctuary',
+    image: './images/church-fellowship.jpg',
+    focal: 'object-center',
+    featured: false,
+  },
+  {
+    id: 'birthday-2',
+    title: 'Milestone Joy',
+    category: 'birthday',
+    categoryLabel: 'Birthday',
+    caption: 'Warm portrait of the celebrant surrounded by family',
+    image: './images/birthday-celebrant.jpg',
+    focal: 'object-[50%_22%]',
+    featured: false,
   },
 ];
 
 const prefersReducedMotion = () =>
   window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let syncStickySafetyGlobal = () => {};
 
 /* -------------------------------------------------------------------------- */
 /* 1. Sticky Curtain Depth, Dynamic Header Contrast & Scroll Progress         */
@@ -34,7 +160,6 @@ function initLayeredScroll() {
 
   if (!layers.length) return;
 
-  // Ensure a sticky layer never clips content on very short screens
   const syncStickySafety = () => {
     const vh = window.innerHeight;
     layers.forEach((layer, idx) => {
@@ -46,6 +171,8 @@ function initLayeredScroll() {
       layer.classList.toggle('is-sticky-layer', fitsViewport);
     });
   };
+
+  syncStickySafetyGlobal = syncStickySafety;
 
   let ticking = false;
 
@@ -59,7 +186,6 @@ function initLayeredScroll() {
       progressBar.style.transform = `scaleX(${scrollRatio})`;
     }
 
-    // Determine which layer currently occupies the top bar (active foreground layer)
     let activeIndex = 0;
     layers.forEach((layer, idx) => {
       const rect = layer.getBoundingClientRect();
@@ -90,7 +216,6 @@ function initLayeredScroll() {
       btn.setAttribute('aria-current', String(idx === activeIndex));
     });
 
-    // Subtle depth recession as the next curtain glides up over the current layer
     if (!prefersReducedMotion()) {
       layers.forEach((layer, idx) => {
         const content = layer.querySelector('.layer-content');
@@ -99,7 +224,6 @@ function initLayeredScroll() {
         if (!content || !nextLayer) return;
 
         const nextTop = nextLayer.getBoundingClientRect().top;
-        // 0 when next layer is at bottom of viewport, 1 when it fully covers this layer
         const coverProgress = Math.min(1, Math.max(0, 1 - nextTop / vh));
 
         if (coverProgress > 0 && layer.classList.contains('is-sticky-layer')) {
@@ -126,12 +250,10 @@ function initLayeredScroll() {
     }
   };
 
-  // Clickable rail & smooth anchor jumps to sticky layers
   const scrollToLayer = (targetId) => {
     const targetIdx = layers.findIndex((el) => el.id === targetId);
     if (targetIdx === -1) return;
 
-    // Because sticky layers share viewport coordinates, compute exact document top
     let topOffset = 0;
     for (let i = 0; i < targetIdx; i += 1) {
       topOffset += layers[i].offsetHeight;
@@ -148,7 +270,6 @@ function initLayeredScroll() {
     });
   });
 
-  // Intercept internal #layer-* anchor clicks so sticky layers scroll accurately
   document.querySelectorAll('a[href^="#layer-"]').forEach((anchor) => {
     anchor.addEventListener('click', (event) => {
       const targetId = anchor.getAttribute('href')?.slice(1);
@@ -160,10 +281,14 @@ function initLayeredScroll() {
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => {
-    syncStickySafety();
-    updateLayers();
-  }, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      syncStickySafety();
+      updateLayers();
+    },
+    { passive: true },
+  );
 
   syncStickySafety();
   updateLayers();
@@ -238,67 +363,175 @@ function initMobileDrawer() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Minimalist Monochrome Lightbox                                          */
+/* 4. Reactive 7-Category Curated Gallery & Full-Aspect Lightbox              */
 /* -------------------------------------------------------------------------- */
-function initLightbox() {
-  const triggers = document.querySelectorAll('.lightbox-trigger');
+function initGalleryAndLightbox() {
+  const grid = document.getElementById('gallery-grid');
+  const statusEl = document.getElementById('gallery-status');
+  const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+
   const modal = document.getElementById('lightbox-modal');
   const closeBtn = document.getElementById('lightbox-close');
   const prevBtn = document.getElementById('lightbox-prev');
   const nextBtn = document.getElementById('lightbox-next');
   const imgEl = document.getElementById('lightbox-image');
   const indexEl = document.getElementById('lightbox-index');
+  const catEl = document.getElementById('lightbox-category');
   const titleEl = document.getElementById('lightbox-title');
   const captionEl = document.getElementById('lightbox-caption');
 
-  if (!modal || !closeBtn || !triggers.length) return;
+  if (!grid || !modal || !closeBtn) return;
 
-  let current = 0;
+  let activeItems = GALLERY_ITEMS.filter((item) => item.featured);
+  let currentLightboxIdx = 0;
   let lastFocused = null;
 
-  const render = (idx) => {
-    current = (idx + FRAMES.length) % FRAMES.length;
-    const frame = FRAMES[current];
-    imgEl.src = frame.image;
-    imgEl.alt = frame.alt;
-    titleEl.textContent = frame.title;
-    captionEl.textContent = frame.caption;
-    indexEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(FRAMES.length).padStart(2, '0')}`;
+  const renderLightbox = (idx) => {
+    if (!activeItems.length) return;
+    currentLightboxIdx = (idx + activeItems.length) % activeItems.length;
+    const item = activeItems[currentLightboxIdx];
+
+    imgEl.src = item.image;
+    imgEl.alt = `${item.title} — ${item.caption}`;
+    titleEl.textContent = item.title;
+    captionEl.textContent = item.caption;
+    if (catEl) catEl.textContent = item.categoryLabel;
+    indexEl.textContent = `${String(currentLightboxIdx + 1).padStart(2, '0')} / ${String(activeItems.length).padStart(2, '0')}`;
   };
 
-  const open = (idx) => {
+  const openLightbox = (idx) => {
     lastFocused = document.activeElement;
-    render(idx);
+    renderLightbox(idx);
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
   };
 
-  const close = () => {
+  const closeLightbox = () => {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   };
 
-  triggers.forEach((btn) => {
-    btn.addEventListener('click', () => open(Number(btn.dataset.index || 0)));
+  const renderGrid = (category, animate = false) => {
+    const isFeatured = category === 'featured';
+    activeItems = isFeatured
+      ? GALLERY_ITEMS.filter((item) => item.featured)
+      : GALLERY_ITEMS.filter((item) => item.category === category);
+
+    const buildCards = () => {
+      // Zero-orphan grid switching: 4-col feature mosaic vs crisp 2-col category showcase
+      grid.className = isFeatured
+        ? 'mt-8 sm:mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 3xl:gap-6 transition-all duration-300'
+        : 'mt-8 sm:mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 3xl:gap-8 transition-all duration-300';
+
+      grid.innerHTML = activeItems
+        .map((item, idx) => {
+          const spanClass = isFeatured && item.wide ? 'sm:col-span-2' : '';
+          const isRowOneCompanion = isFeatured && (idx === 1 || idx === 2);
+          const aspectClass =
+            isFeatured && item.wide
+              ? 'aspect-[16/10] sm:aspect-[16/9]'
+              : isRowOneCompanion
+                ? 'aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-0'
+                : isFeatured
+                  ? 'aspect-[4/3]'
+                  : 'aspect-[4/3] sm:aspect-[16/11]';
+
+          return `
+            <article class="gallery-frame group ${spanClass} flex flex-col">
+              <button
+                type="button"
+                class="lightbox-trigger flex flex-1 flex-col w-full text-left"
+                data-idx="${idx}"
+                aria-label="Inspect ${item.title} (${item.categoryLabel})"
+              >
+                <div class="relative w-full ${aspectClass} overflow-hidden bg-off-white border border-hairline">
+                  <img
+                    src="${item.image}"
+                    alt="${item.title} — ${item.caption}"
+                    class="h-full w-full object-cover ${item.focal}"
+                    decoding="async"
+                  />
+                </div>
+                <div class="mt-2.5 flex items-baseline justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-bold tracking-tight text-pure-black group-hover:opacity-70 transition-opacity">
+                    ${item.title}
+                  </h3>
+                  <span class="shrink-0 text-[0.62rem] sm:text-[0.66rem] font-semibold tracking-[0.18em] uppercase text-ash">
+                    ${item.categoryLabel}
+                  </span>
+                </div>
+              </button>
+            </article>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.idx || 0)));
+      });
+
+      if (statusEl) {
+        statusEl.textContent = isFeatured
+          ? '7 Categories · Click any photo to view full frame'
+          : `${activeItems[0]?.categoryLabel || ''} · ${activeItems.length} curated shots — click to expand`;
+      }
+
+      window.requestAnimationFrame(() => {
+        syncStickySafetyGlobal();
+      });
+    };
+
+    if (animate && !prefersReducedMotion()) {
+      grid.classList.add('gallery-grid-swapping');
+      window.setTimeout(() => {
+        buildCards();
+        grid.classList.remove('gallery-grid-swapping');
+      }, 150);
+    } else {
+      buildCards();
+    }
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.category || 'featured';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-pure-black', active);
+        b.classList.toggle('border-pure-black', active);
+        b.classList.toggle('text-pure-white', active);
+        b.classList.toggle('font-bold', active);
+        b.classList.toggle('hover:text-pure-white', active);
+        b.classList.toggle('bg-pure-white', !active);
+        b.classList.toggle('border-hairline', !active);
+        b.classList.toggle('text-graphite', !active);
+        b.classList.toggle('font-semibold', !active);
+        b.classList.toggle('hover:text-pure-black', !active);
+      });
+      renderGrid(cat, true);
+    });
   });
 
-  closeBtn.addEventListener('click', close);
-  prevBtn?.addEventListener('click', () => render(current - 1));
-  nextBtn?.addEventListener('click', () => render(current + 1));
+  closeBtn.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', () => renderLightbox(currentLightboxIdx - 1));
+  nextBtn?.addEventListener('click', () => renderLightbox(currentLightboxIdx + 1));
   modal.addEventListener('click', (event) => {
-    if (event.target === modal) close();
+    if (event.target === modal) closeLightbox();
   });
 
   document.addEventListener('keydown', (event) => {
     if (!modal.classList.contains('is-open')) return;
-    if (event.key === 'Escape') close();
-    if (event.key === 'ArrowLeft') render(current - 1);
-    if (event.key === 'ArrowRight') render(current + 1);
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') renderLightbox(currentLightboxIdx - 1);
+    if (event.key === 'ArrowRight') renderLightbox(currentLightboxIdx + 1);
   });
+
+  renderGrid('featured', false);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -368,6 +601,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initLayeredScroll();
   initScrollReveals();
   initMobileDrawer();
-  initLightbox();
+  initGalleryAndLightbox();
   initContactForm();
 });
