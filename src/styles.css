@@ -48,6 +48,17 @@
     outline-offset: 4px;
     border-radius: 2px;
   }
+
+  /* Keep browser autofill clean black-and-white on dark contact inputs */
+  #layer-contact input:-webkit-autofill,
+  #layer-contact input:-webkit-autofill:hover,
+  #layer-contact input:-webkit-autofill:focus,
+  #layer-contact textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #0A0A0A inset;
+    -webkit-text-fill-color: #FFFFFF;
+    caret-color: #FFFFFF;
+    transition: background-color 9999s ease-in-out 0s;
+  }
 }
 
 /* Fluid Minimalist Typography across Mobile, Tablet, PC & TV */

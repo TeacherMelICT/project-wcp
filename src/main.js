@@ -586,9 +586,13 @@ function initContactForm() {
     if (mailtoBtn) mailtoBtn.setAttribute('href', mailtoHref);
     if (nameEl) nameEl.textContent = name;
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
     try {
       const response = await fetch(ENDPOINT, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -603,6 +607,7 @@ function initContactForm() {
           _captcha: 'false',
         }),
       });
+      window.clearTimeout(timeoutId);
 
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success === 'false' || result.success === false) {
